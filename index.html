@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>NCTC — National Computer Training Centre | Bhiwani</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Source+Code+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- 1. STICKY HEADER -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="#top" id="brand-home-link" class="brand-link" aria-label="NCTC Bhiwani Home">
+          <span class="brand-badge">NCTC</span>
+          <span class="brand-title">National Computer Training Centre</span>
+        </a>
+
+        <nav id="public-nav-links" class="primary-nav" aria-label="Primary Navigation">
+          <a href="#courses" class="nav-link">Courses</a>
+          <a href="#lab" class="nav-link">Classroom &amp; Lab</a>
+          <a href="#career" class="nav-link">Career Tracks</a>
+          <a href="#reviews" class="nav-link">Reviews</a>
+          <a href="#contact" class="nav-link">Enquire</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#contact" id="header-enquire-btn" class="btn btn-primary header-cta">Enquire Now</a>
+          <button type="button" id="mobile-menu-toggle" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="mobile-nav-drawer" class="mobile-nav hidden">
+        <a href="#courses" class="mobile-nav-link">Courses</a>
+        <a href="#lab" class="mobile-nav-link">Classroom &amp; Lab</a>
+        <a href="#career" class="mobile-nav-link">Career Tracks</a>
+        <a href="#reviews" class="mobile-nav-link">Reviews</a>
+        <a href="#contact" class="mobile-nav-link">Enquire Now</a>
+        <button type="button" id="mobile-admin-open" class="mobile-nav-link mobile-nav-admin">Admin Panel</button>
+      </div>
+    </header>
+
+    <!-- PUBLIC LANDING VIEW -->
+    <main id="public-view" class="public-main">
+      <!-- 2. FULL-BLEED 4-LAYER PARALLAX HERO -->
+      <section id="top" class="hero-section">
+        <div class="hero-grid-layer" data-parallax-layer="1" data-parallax-speed="0.14" aria-hidden="true"></div>
+        <div class="hero-watermark-layer" data-parallax-layer="2" data-parallax-speed="0.22" data-parallax-x="-0.08" aria-hidden="true">NCTC</div>
+        <div class="hero-media-layer" data-parallax-layer="2" data-parallax-speed="0.28">
+          <img src="images/hero_lab.jpg" alt="Students practicing computer skills at NCTC Lab Bhiwani" class="hero-bg-img">
+          <div class="hero-scrim"></div>
+        </div>
+
+        <div class="hero-content-grid">
+          <div class="hero-editorial" data-parallax-layer="3" data-parallax-speed="-0.12">
+            <p class="hero-kicker">NATIONAL COMPUTER TRAINING CENTRE · BHIWANI, HARYANA</p>
+            <h1 class="hero-headline">Practical Computer, Tally, SETC &amp; Coding Training in Bhiwani</h1>
+            <p class="hero-subcopy">
+              Hands-on lab coaching for HKCL courses, TallyPrime accounting with GST &amp; TDS, Haryana Govt SETC exam &amp; typing speed, and C, C++ &amp; Python programming.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#courses" class="btn btn-primary btn-lg">Explore Courses</a>
+              <a href="#contact" class="btn btn-navy btn-lg">Book Free Demo</a>
+            </div>
+          </div>
+
+          <div class="hero-cards-grid">
+            <div class="stat-card" data-parallax-layer="4" data-parallax-speed="-0.22">
+              <div class="stat-card-top">
+                <span class="stat-label">COURSES</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"></path><path d="M6 12v5c3 3 9 3 12 0v-5"></path></svg>
+              </div>
+              <p class="stat-value tabular-nums">12 Programs</p>
+              <p class="stat-desc">Beginner IT, HKCL, TallyPrime, GST, TDS, SETC &amp; Coding</p>
+            </div>
+
+            <div class="stat-card stat-card-offset" data-parallax-layer="4" data-parallax-speed="-0.34">
+              <div class="stat-card-top">
+                <span class="stat-label stat-label-amber">STUDENT RATING</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="#D97706" stroke="#D97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+              </div>
+              <p class="stat-value tabular-nums">4.9 / 5.0</p>
+              <p class="stat-desc">Trusted by Bhiwani learners &amp; job aspirants</p>
+            </div>
+
+            <div class="stat-card" data-parallax-layer="3" data-parallax-speed="-0.16">
+              <div class="stat-card-top">
+                <span class="stat-label">BATCHES</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              </div>
+              <p class="stat-value stat-value-title">Morning to Evening</p>
+              <p class="stat-desc">Flexible daily lab slots from 8:30 AM to 6:30 PM</p>
+            </div>
+
+            <div class="stat-card stat-card-offset" data-parallax-layer="4" data-parallax-speed="-0.28">
+              <div class="stat-card-top">
+                <span class="stat-label">PRACTICAL LAB</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              </div>
+              <p class="stat-value stat-value-title">1:1 PC Practice</p>
+              <p class="stat-desc">Guided billing, GST returns, typing &amp; code drills</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. COURSES SECTION WITH CATEGORY FILTER TABS -->
+      <section id="courses" class="courses-section arch-grid-bg">
+        <div class="section-watermark" data-parallax-layer="1" data-parallax-speed="0.16" data-parallax-x="0.06" aria-hidden="true">01 · COURSES</div>
+        <div class="section-watermark section-watermark-left" data-parallax-layer="1" data-parallax-speed="-0.12" aria-hidden="true">LAB</div>
+        <div class="section-inner">
+          <div class="section-header-split" data-parallax-layer="3" data-parallax-speed="-0.08">
+            <div class="section-heading-block">
+              <span class="eyebrow eyebrow-cobalt">COURSE CATALOGUE</span>
+              <h2 class="section-title">Structured Computer &amp; Accounting Courses</h2>
+              <p class="section-lead">
+                Filter by category to view duration, course fee, and practical syllabus coverage.
+              </p>
+            </div>
+
+            <div id="course-filter-bar" role="tablist" aria-label="Course Categories" class="filter-bar"></div>
+          </div>
+
+          <div id="courses-grid" class="courses-grid"></div>
+        </div>
+      </section>
+
+      <!-- 4. CLASSROOM & LAB SPLIT SHOWCASE -->
+      <section id="lab" class="lab-section">
+        <div class="lab-watermark" data-parallax-layer="1" data-parallax-speed="0.2" data-parallax-x="-0.07" aria-hidden="true">BHIWANI</div>
+        <div class="lab-split-grid">
+          <div class="lab-showcase-card" data-parallax-layer="2" data-parallax-speed="0.12">
+            <div class="lab-img-frame">
+              <img id="lab-showcase-img" src="images/lab_showcase.jpg" alt="Mentor guiding a student during a computer lab session" class="lab-showcase-img">
+            </div>
+            <div class="lab-caption-bar">
+              <div class="lab-caption-info">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                <div>
+                  <p class="lab-caption-title">Dedicated Lab Mentorship</p>
+                  <p class="lab-caption-sub">Near Old Bus Stand, Bhiwani</p>
+                </div>
+              </div>
+              <span class="batch-tag tabular-nums">6 Daily Batches</span>
+            </div>
+          </div>
+
+          <div class="lab-editorial" data-parallax-layer="3" data-parallax-speed="-0.1">
+            <div class="lab-editorial-head">
+              <span class="eyebrow eyebrow-amber">WHY NCTC BHIWANI</span>
+              <h2 class="section-title section-title-inverse">Built for Exam Readiness &amp; Real Workplace Skills</h2>
+              <p class="section-lead section-lead-inverse">
+                Whether you are preparing for Haryana government typing and SETC requirements, learning GST accounting in TallyPrime, or building programming logic, every student gets individual system time and step-by-step guidance.
+              </p>
+            </div>
+
+            <div class="highlights-grid">
+              <div class="highlight-card" data-parallax-layer="4" data-parallax-speed="-0.14">
+                <h3>HKCL &amp; Career Tracks</h3>
+                <p>From Basic Computer and HS-CIT / HCOC to 6-month and 1-year diploma tracks.</p>
+              </div>
+              <div class="highlight-card" data-parallax-layer="4" data-parallax-speed="-0.2">
+                <h3>TallyPrime, GST &amp; TDS</h3>
+                <p>Practical vouchers, inventory, GST returns, e-way billing, and TDS compliance.</p>
+              </div>
+              <div class="highlight-card" data-parallax-layer="4" data-parallax-speed="-0.16">
+                <h3>SETC &amp; Speed Typing</h3>
+                <p>Focused preparation for Haryana SETC exemption and accurate typing speed.</p>
+              </div>
+              <div class="highlight-card" data-parallax-layer="4" data-parallax-speed="-0.22">
+                <h3>C, C++ &amp; Python Lab</h3>
+                <p>Hands-on coding exercises, problem solving, and mini-projects from day one.</p>
+              </div>
+            </div>
+
+            <div>
+              <a href="#contact" class="btn btn-light btn-lg">Talk to an Admission Counselor</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4B. CAREER ROADMAPS FOR BHIWANI STUDENTS -->
+      <section id="career" class="career-section arch-grid-bg">
+        <div class="section-watermark" data-parallax-layer="1" data-parallax-speed="0.15" aria-hidden="true">02 · PATHWAYS</div>
+        <div class="section-inner">
+          <div class="section-heading-block" data-parallax-layer="3" data-parallax-speed="-0.07">
+            <span class="eyebrow eyebrow-cobalt">CHOOSE YOUR PATHWAY</span>
+            <h2 class="section-title">Clear Learning Roadmaps by Goal</h2>
+            <p class="section-lead">
+              Not sure where to start? Pick the track that matches your immediate exam, job, or college goal.
+            </p>
+          </div>
+
+          <div class="career-grid">
+            <article class="career-card" data-parallax-layer="2" data-parallax-speed="0.08">
+              <div class="career-card-body">
+                <span class="career-track-meta">Govt &amp; Clerk Aspirants</span>
+                <h3>SETC Exemption &amp; Typing</h3>
+                <p>Build foundational computer literacy with HKCL certifications alongside daily English/Hindi typing drills.</p>
+                <p class="career-rec tabular-nums">Recommended: HS-CIT + SETC Exam &amp; Typing</p>
+              </div>
+              <button type="button" data-enquire-course="SETC Exam & Typing" class="career-cta-link">Enquire for SETC Track →</button>
+            </article>
+
+            <article class="career-card" data-parallax-layer="3" data-parallax-speed="-0.08">
+              <div class="career-card-body">
+                <span class="career-track-meta">Accounts &amp; Commerce Roles</span>
+                <h3>TallyPrime, GST &amp; TDS</h3>
+                <p>Master vouchers, stock ledgers, GST return filing, e-way bills, and TDS entries for office &amp; accounts jobs.</p>
+                <p class="career-rec tabular-nums">Recommended: TallyProfessional + GST</p>
+              </div>
+              <button type="button" data-enquire-course="TallyProfessional" class="career-cta-link">Enquire for Accounts Track →</button>
+            </article>
+
+            <article class="career-card" data-parallax-layer="2" data-parallax-speed="0.1">
+              <div class="career-card-body">
+                <span class="career-track-meta">First-Time Learners</span>
+                <h3>Office &amp; Digital Basics</h3>
+                <p>Start comfortably with Windows, typing, email, Word, Excel sheets, and presentations at your own pace.</p>
+                <p class="career-rec tabular-nums">Recommended: Basic Computer / HCOC</p>
+              </div>
+              <button type="button" data-enquire-course="Basic Computer" class="career-cta-link">Enquire for Beginner Track →</button>
+            </article>
+
+            <article class="career-card" data-parallax-layer="3" data-parallax-speed="-0.1">
+              <div class="career-card-body">
+                <span class="career-track-meta">School &amp; College Students</span>
+                <h3>Programming Foundations</h3>
+                <p>Strengthen logic, loops, functions, OOP concepts, and Python scripts with guided lab practice.</p>
+                <p class="career-rec tabular-nums">Recommended: C &amp; C++ / Python</p>
+              </div>
+              <button type="button" data-enquire-course="Python" class="career-cta-link">Enquire for Coding Track →</button>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. INFINITE MARQUEE REVIEWS -->
+      <section id="reviews" class="reviews-section">
+        <div class="section-watermark" data-parallax-layer="1" data-parallax-speed="0.14" data-parallax-x="-0.06" aria-hidden="true">REVIEWS</div>
+        <div class="reviews-header" data-parallax-layer="3" data-parallax-speed="-0.06">
+          <div class="section-heading-block">
+            <span class="eyebrow eyebrow-amber">STUDENT FEEDBACK</span>
+            <h2 class="section-title">What Learners Say About NCTC</h2>
+          </div>
+
+          <div class="rating-summary-pill tabular-nums">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="#D97706" stroke="#D97706" stroke-width="2" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <div class="rating-summary-text">
+              <span class="rating-score">4.9 ★ Average Rating</span>
+              <span class="rating-hint">Hover any card to pause marquee</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="marquee-wrapper" data-parallax-layer="2" data-parallax-speed="0.06">
+          <div id="reviews-marquee-track" class="marquee-track"></div>
+        </div>
+      </section>
+
+      <!-- 6. CONTACT & ADMISSION ENQUIRY SECTION -->
+      <section id="contact" class="contact-section arch-grid-bg">
+        <div class="section-watermark" data-parallax-layer="1" data-parallax-speed="0.16" aria-hidden="true">03 · ADMISSION</div>
+        <div class="contact-grid">
+          <div class="contact-form-card" data-parallax-layer="3" data-parallax-speed="-0.06">
+            <div class="form-head">
+              <span class="eyebrow eyebrow-cobalt">ADMISSION &amp; COURSE ENQUIRY</span>
+              <h2 class="form-title">Request Batch Timings &amp; Fee Details</h2>
+              <p class="form-subtitle">
+                Submit your details below. Your enquiry is sent directly to <span class="mono-inline">tally.bhiwani9@gmail.com</span> and saved in the NCTC Admin Panel.
+              </p>
+            </div>
+
+            <form id="enquiry-form" class="enquiry-form-grid" novalidate>
+              <div class="field">
+                <label for="enq-name" class="field-label">Student Name *</label>
+                <input type="text" id="enq-name" name="name" required placeholder="Enter full name" class="input">
+              </div>
+
+              <div class="field">
+                <label for="enq-phone" class="field-label">Phone Number *</label>
+                <input type="tel" id="enq-phone" name="phone" required placeholder="+91 98XXX XXXXX" class="input input-mono">
+              </div>
+
+              <div class="field">
+                <label for="enq-email" class="field-label">Email Address *</label>
+                <input type="email" id="enq-email" name="email" required placeholder="student@example.com" class="input">
+              </div>
+
+              <div class="field">
+                <label for="enq-course" class="field-label">Course Interested In</label>
+                <select id="enq-course" name="course" class="input"></select>
+              </div>
+
+              <div class="field field-full">
+                <label for="enq-batch" class="field-label">Preferred Batch Timing</label>
+                <select id="enq-batch" name="batch" class="input">
+                  <option value="8:30 AM – 10:00 AM">8:30 AM – 10:00 AM (Morning)</option>
+                  <option value="10:00 AM – 11:30 AM">10:00 AM – 11:30 AM (Morning)</option>
+                  <option value="11:30 AM – 1:00 PM">11:30 AM – 1:00 PM (Mid-Day)</option>
+                  <option value="1:30 PM – 3:00 PM">1:30 PM – 3:00 PM (Afternoon)</option>
+                  <option value="4:00 PM – 5:30 PM">4:00 PM – 5:30 PM (Evening)</option>
+                  <option value="5:30 PM – 6:30 PM">5:30 PM – 6:30 PM (Late Evening)</option>
+                </select>
+              </div>
+
+              <div class="field field-full">
+                <label for="enq-message" class="field-label">Message / Query</label>
+                <textarea id="enq-message" name="message" rows="3" placeholder="Any questions about SETC, HKCL, TallyPrime, GST, typing, or batch timings..." class="input"></textarea>
+              </div>
+
+              <div id="enquiry-feedback" class="form-feedback hidden field-full" role="status" aria-live="polite"></div>
+
+              <div class="field-full form-actions-row">
+                <span class="form-helper-note">Direct dispatch to tally.bhiwani9@gmail.com</span>
+                <button type="submit" id="enq-submit-btn" class="btn btn-primary btn-lg">Submit Enquiry</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="contact-info-col" data-parallax-layer="2" data-parallax-speed="0.08">
+            <div class="contact-details-card">
+              <div>
+                <span class="eyebrow eyebrow-cobalt">VISIT THE CENTRE</span>
+                <h3 class="contact-card-title">NCTC Bhiwani</h3>
+              </div>
+
+              <div class="contact-items">
+                <div class="contact-item">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                  <div>
+                    <p class="contact-item-label">Address</p>
+                    <p class="contact-item-value">Near Old Bus Stand, Bhiwani, Haryana 127021</p>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                  <div>
+                    <p class="contact-item-label">Phone</p>
+                    <a href="tel:+919812000000" class="contact-link tabular-nums">+91 98120 00000</a>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                  <div>
+                    <p class="contact-item-label">Email</p>
+                    <a href="mailto:tally.bhiwani9@gmail.com" class="contact-link">tally.bhiwani9@gmail.com</a>
+                  </div>
+                </div>
+
+                <div class="contact-item">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                  <div>
+                    <p class="contact-item-label">Centre Hours</p>
+                    <p class="contact-hours tabular-nums">Mon–Sat: 8:30 AM – 6:30 PM</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="maps-card" data-parallax-layer="4" data-parallax-speed="-0.12">
+              <div class="maps-card-inner">
+                <div class="maps-meta-row">
+                  <span class="maps-coords tabular-nums">28.7937° N, 76.1398° E</span>
+                  <span class="maps-area">OLD BUS STAND, BHIWANI</span>
+                </div>
+                <div>
+                  <p class="maps-title">Find Us in Bhiwani</p>
+                  <p class="maps-sub">Open NCTC location pin in Google Maps for turn-by-turn directions.</p>
+                </div>
+                <a href="https://www.google.com/maps/search/?api=1&query=Old+Bus+Stand+Bhiwani+Haryana+127021" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+                  Open in Google Maps ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 7. ADMIN PANEL VIEW (PASSCODE PROTECTED) -->
+    <section id="admin-view" class="admin-section hidden" aria-label="Admin Panel">
+      <div class="admin-container">
+        <div class="admin-header">
+          <div>
+            <span class="eyebrow eyebrow-cobalt">INSTITUTE MANAGEMENT</span>
+            <h1 class="admin-title">NCTC Admin Panel</h1>
+          </div>
+
+          <div class="admin-header-controls">
+            <div role="tablist" aria-label="Admin Sections" class="admin-tabs">
+              <button type="button" role="tab" id="tab-btn-courses" aria-selected="true" class="admin-tab-btn is-active">
+                Courses
+              </button>
+              <button type="button" role="tab" id="tab-btn-enquiries" aria-selected="false" class="admin-tab-btn">
+                Enquiries <span id="new-enquiry-badge" class="admin-badge tabular-nums">0</span>
+              </button>
+            </div>
+
+            <button type="button" id="admin-exit-btn" class="btn btn-outline">← Back to Website</button>
+            <button type="button" id="admin-lock-btn" class="btn btn-navy-solid">Lock Admin</button>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB 1: COURSES MANAGER -->
+        <div id="admin-tab-courses" class="admin-courses-layout">
+          <div class="admin-form-card">
+            <h2 id="course-form-title" class="admin-card-title">Add New Course</h2>
+            <form id="admin-course-form" class="admin-form">
+              <input type="hidden" id="course-edit-id">
+
+              <div class="field">
+                <label for="c-title" class="field-label">Course Title *</label>
+                <input type="text" id="c-title" required placeholder="e.g. TallyPrime + GST" class="input">
+              </div>
+
+              <div class="admin-form-row">
+                <div class="field">
+                  <label for="c-category" class="field-label">Category</label>
+                  <select id="c-category" class="input">
+                    <option value="Beginner & HKCL">Beginner &amp; HKCL</option>
+                    <option value="Tally & Tax">Tally &amp; Tax</option>
+                    <option value="Govt Job / SETC">Govt Job / SETC</option>
+                    <option value="Programming">Programming</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="c-status" class="field-label">Status</label>
+                  <select id="c-status" class="input">
+                    <option value="Active">Active</option>
+                    <option value="Paused">Paused</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="admin-form-row">
+                <div class="field">
+                  <label for="c-duration" class="field-label">Duration *</label>
+                  <input type="text" id="c-duration" required placeholder="e.g. 3 mo" class="input input-mono">
+                </div>
+                <div class="field">
+                  <label for="c-fee" class="field-label">Course Fee *</label>
+                  <input type="text" id="c-fee" required placeholder="e.g. ₹6,500" class="input input-mono">
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="c-desc" class="field-label">Short Description *</label>
+                <textarea id="c-desc" rows="3" required placeholder="Practical topics covered in this course..." class="input"></textarea>
+              </div>
+
+              <div class="admin-form-actions">
+                <button type="submit" class="btn btn-primary flex-1">
+                  <span id="course-submit-label">Save Course</span>
+                </button>
+                <button type="button" id="course-cancel-edit" class="btn btn-outline hidden">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="admin-list-card">
+            <div class="admin-list-header">
+              <h2 class="admin-card-title">All Courses (<span id="admin-course-count" class="tabular-nums">0</span>)</h2>
+              <span class="admin-sync-note">Changes sync immediately with the public course grid</span>
+            </div>
+            <div id="admin-courses-list" class="admin-courses-list"></div>
+          </div>
+        </div>
+
+        <!-- ADMIN TAB 2: STUDENT ENQUIRIES INBOX -->
+        <div id="admin-tab-enquiries" class="admin-enquiries-layout hidden">
+          <div class="admin-enq-toolbar">
+            <div class="enq-filter-group">
+              <button type="button" data-enq-filter="All" class="enq-filter-btn is-active">All</button>
+              <button type="button" data-enq-filter="New" class="enq-filter-btn">New</button>
+              <button type="button" data-enq-filter="Contacted" class="enq-filter-btn">Contacted</button>
+              <button type="button" data-enq-filter="Enrolled" class="enq-filter-btn">Enrolled</button>
+            </div>
+
+            <div class="enq-search-wrap">
+              <svg class="enq-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#44474A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+              <input type="search" id="enq-search" placeholder="Search name, phone, or course..." class="input input-search">
+            </div>
+          </div>
+
+          <div id="admin-enquiries-list" class="admin-enquiries-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FOOTER -->
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-brand-block">
+          <p class="footer-brand-title">NCTC — National Computer Training Centre</p>
+          <p class="footer-address">Near Old Bus Stand, Bhiwani, Haryana 127021 · tally.bhiwani9@gmail.com</p>
+        </div>
+
+        <div class="footer-meta">
+          <span>© 2026 NCTC Bhiwani</span>
+          <a href="#courses" class="footer-link">Courses</a>
+          <a href="#contact" class="footer-link">Contact</a>
+          <button type="button" id="footer-admin-btn" class="footer-admin-btn">Admin Panel</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ADMIN PASSCODE MODAL -->
+  <div id="passcode-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="passcode-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <span class="eyebrow eyebrow-cobalt">RESTRICTED ACCESS</span>
+          <h2 id="passcode-modal-title" class="modal-title">Admin Passcode</h2>
+        </div>
+        <button type="button" id="passcode-close-btn" class="modal-close-btn" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+
+      <p class="modal-desc">
+        Enter the institute admin passcode to manage courses and student enquiries.
+      </p>
+
+      <form id="passcode-form" class="modal-form">
+        <div class="field">
+          <label for="passcode-input" class="field-label">Passcode</label>
+          <input type="password" id="passcode-input" autocomplete="current-password" required placeholder="Enter admin passcode" class="input input-mono">
+        </div>
+
+        <p id="passcode-error" class="passcode-error hidden"></p>
+
+        <div class="modal-actions">
+          <button type="button" id="passcode-cancel-btn" class="btn btn-outline">Cancel</button>
+          <button type="submit" class="btn btn-primary">Unlock Admin</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,844 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NCTC Bhiwani — Master Admin Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="31c47e651933109a===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'daylight-canvas': '#F7F9FC',
+        'on-daylight-canvas': '#0F172A',
+        'elevated-card': '#FFFFFF',
+        'on-elevated-card': '#0F172A',
+        'slate-navy': '#0F172A',
+        'on-slate-navy': '#FFFFFF',
+        'slate-navy-soft': '#131B2E',
+        'on-slate-navy-soft': '#DAE2FD',
+        'royal-cobalt': '#2563EB',
+        'on-royal-cobalt': '#FFFFFF',
+        'royal-cobalt-hover': '#003EA8',
+        'cobalt-tint': '#EEF0FF',
+        'on-cobalt-tint': '#002A78',
+        'warm-amber': '#D97706',
+        'on-warm-amber': '#191C1E',
+        'amber-tint': '#FFEDE3',
+        'on-amber-tint': '#6E3900',
+        'amber-text': '#904D00',
+        'surface-subtle': '#EFF1F4',
+        'on-surface-subtle': '#191C1E',
+        'muted-text': '#44474A',
+        'subtle-text': '#5B5F61',
+        'subtle-border': '#E0E3E6',
+        'navy-border': '#283044',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-tint': '#DCFCE7',
+        'on-success-tint': '#14532D',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-tint': '#FFEDEA',
+        'on-error-tint': '#410002',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['60px', { lineHeight: '66px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'mono-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-lift': '220ms',
+        'surface-enter': '280ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-lift': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-lift': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Source+Code+Pro:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-daylight-canvas text-on-daylight-canvas font-body antialiased">
+  <div class="w-full min-h-screen flex flex-col lg:flex-row">
+
+    <!-- LEFT EXECUTIVE SIDEBAR -->
+    <aside class="w-full lg:w-72 shrink-0 bg-slate-navy text-on-slate-navy border-b lg:border-b-0 lg:border-r border-navy-border p-6 flex flex-col justify-between gap-8">
+      <div class="flex flex-col gap-7">
+        <!-- Brand -->
+        <div class="flex items-center gap-3 pb-5 border-b border-navy-border">
+          <div class="px-2.5 h-10 min-w-[48px] rounded-DEFAULT bg-royal-cobalt text-on-royal-cobalt flex items-center justify-center font-headline text-title-md">
+            NCTC
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-slate-navy leading-tight" data-design-text-token="title-md">Master Admin</span>
+            <span class="font-mono text-mono-sm text-on-slate-navy-soft tabular-nums" data-design-text-token="mono-sm">BHIWANI · CMS v2.0</span>
+          </div>
+        </div>
+
+        <!-- Navigation Groups -->
+        <div class="flex flex-col gap-5">
+          <div class="flex flex-col gap-1.5">
+            <span class="px-3 font-mono text-mono-sm text-on-slate-navy-soft/70 uppercase tracking-wider">Admissions</span>
+            <nav aria-label="Admissions Navigation" class="flex flex-row lg:flex-col gap-1.5 flex-wrap">
+              <button id="nav-enquiries" type="button" onclick="switchView(&#39;enquiries&#39;)" class="admin-nav-btn flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-slate-navy-soft hover:bg-slate-navy-soft font-label text-label-lg text-left transition-colors duration-state-change">
+                <span class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">inbox</span>
+                  <span>Enquiries Inbox</span>
+                </span>
+                <span id="sidebar-new-count" class="px-2 py-0.5 rounded-full bg-warm-amber text-on-warm-amber font-mono text-mono-sm tabular-nums">0</span>
+              </button>
+            </nav>
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <span class="px-3 font-mono text-mono-sm text-on-slate-navy-soft/70 uppercase tracking-wider">Screen Content</span>
+            <nav aria-label="Content Navigation" class="flex flex-row lg:flex-col gap-1.5 flex-wrap">
+              <button id="nav-courses" type="button" onclick="switchView(&#39;courses&#39;)" class="admin-nav-btn flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-DEFAULT bg-royal-cobalt text-on-royal-cobalt font-label text-label-lg text-left transition-colors duration-state-change">
+                <span class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu_book</span>
+                  <span>Courses Catalog</span>
+                </span>
+              </button>
+
+              <button id="nav-batches" type="button" onclick="switchView(&#39;batches&#39;)" class="admin-nav-btn flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-slate-navy-soft hover:bg-slate-navy-soft font-label text-label-lg text-left transition-colors duration-state-change">
+                <span class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">computer</span>
+                  <span>Classroom &amp; Batches</span>
+                </span>
+              </button>
+
+              <button id="nav-careers" type="button" onclick="switchView(&#39;careers&#39;)" class="admin-nav-btn flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-slate-navy-soft hover:bg-slate-navy-soft font-label text-label-lg text-left transition-colors duration-state-change">
+                <span class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">route</span>
+                  <span>Career Paths</span>
+                </span>
+              </button>
+
+              <button id="nav-reviews" type="button" onclick="switchView(&#39;reviews&#39;)" class="admin-nav-btn flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-slate-navy-soft hover:bg-slate-navy-soft font-label text-label-lg text-left transition-colors duration-state-change">
+                <span class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">reviews</span>
+                  <span>Student Reviews</span>
+                </span>
+              </button>
+
+              <button id="nav-settings" type="button" onclick="switchView(&#39;settings&#39;)" class="admin-nav-btn flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-slate-navy-soft hover:bg-slate-navy-soft font-label text-label-lg text-left transition-colors duration-state-change">
+                <span class="flex items-center gap-3">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">tune</span>
+                  <span>Contact &amp; Site Info</span>
+                </span>
+              </button>
+            </nav>
+          </div>
+        </div>
+      </div>
+
+      <!-- Connected Screens Status -->
+      <div class="hidden lg:flex flex-col gap-2.5 p-4 rounded-lg bg-slate-navy-soft border border-navy-border">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-success"></span>
+          <span class="font-mono text-mono-sm text-on-slate-navy" data-design-text-token="mono-sm">6 SCREENS CONNECTED</span>
+        </div>
+        <p class="font-body text-body-sm text-on-slate-navy-soft" data-design-text-token="body-sm">
+          Updates here publish directly to Home, Courses, Classroom &amp; Labs, Career Path, Reviews, and Contact.
+        </p>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE -->
+    <main class="flex-1 flex flex-col gap-8 p-6 md:p-10">
+
+      <!-- Top Header & KPI Strip -->
+      <header class="flex flex-col gap-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-subtle-border">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-mono text-mono-sm text-royal-cobalt uppercase tracking-wider" data-design-text-token="mono-sm">NCTC Control Center</span>
+              <span class="text-subtle-border">/</span>
+              <span id="breadcrumb-screen" class="font-mono text-mono-sm text-muted-text">Courses Screen</span>
+            </div>
+            <h1 id="page-title" class="font-display text-headline-lg text-on-daylight-canvas mt-1" data-design-text-token="headline-lg">Courses Catalog</h1>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center gap-2 px-3.5 py-2 rounded-DEFAULT bg-elevated-card border border-subtle-border font-mono text-mono-sm text-muted-text tabular-nums">
+              <span class="w-2 h-2 rounded-full bg-success"></span>
+              <span>tally.bhiwani9@gmail.com</span>
+            </span>
+            <a href="../nctc-website/NctcWebsite.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-DEFAULT bg-slate-navy text-on-slate-navy font-label text-label-lg hover:bg-slate-navy-soft transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+              <span>Preview Website</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 4 Executive KPI Cards -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-elevated-card border border-subtle-border rounded-lg p-5 flex items-center justify-between">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">Active Courses</span>
+              <span id="kpi-active-courses" class="font-mono text-mono-lg text-royal-cobalt tabular-nums" data-design-text-token="mono-lg">0</span>
+            </div>
+            <div class="w-10 h-10 rounded-DEFAULT bg-cobalt-tint text-on-cobalt-tint flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_book</span>
+            </div>
+          </div>
+
+          <div class="bg-elevated-card border border-subtle-border rounded-lg p-5 flex items-center justify-between">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">Open Batches</span>
+              <span id="kpi-open-batches" class="font-mono text-mono-lg text-on-elevated-card tabular-nums" data-design-text-token="mono-lg">6</span>
+            </div>
+            <div class="w-10 h-10 rounded-DEFAULT bg-surface-subtle text-on-surface-subtle flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">schedule</span>
+            </div>
+          </div>
+
+          <div class="bg-elevated-card border border-subtle-border rounded-lg p-5 flex items-center justify-between">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">New Leads</span>
+              <span id="kpi-new-leads" class="font-mono text-mono-lg text-amber-text tabular-nums" data-design-text-token="mono-lg">0</span>
+            </div>
+            <div class="w-10 h-10 rounded-DEFAULT bg-amber-tint text-on-amber-tint flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">mark_email_unread</span>
+            </div>
+          </div>
+
+          <div class="bg-elevated-card border border-subtle-border rounded-lg p-5 flex items-center justify-between">
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-sm text-muted-text" data-design-text-token="label-sm">Published Reviews</span>
+              <span id="kpi-reviews" class="font-mono text-mono-lg text-success tabular-nums" data-design-text-token="mono-lg">0</span>
+            </div>
+            <div class="w-10 h-10 rounded-DEFAULT bg-success-tint text-on-success-tint flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">star</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 1: COURSES CATALOG MANAGER                                     -->
+      <!-- =================================================================== -->
+      <section id="view-courses" class="admin-panel grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+        <div class="xl:col-span-4 bg-elevated-card border border-subtle-border rounded-xl p-6 shadow-sm">
+          <h2 id="form-heading" class="font-headline text-title-lg text-on-elevated-card mb-4" data-design-text-token="title-lg">Add New Course</h2>
+          <form id="course-form" class="flex flex-col gap-4">
+            <input type="hidden" id="edit-id" value>
+
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-lg text-on-elevated-card">Course Title *</span>
+              <input id="f-title" type="text" required placeholder="e.g. TallyPrime + GST" class="w-full rounded-DEFAULT border border-subtle-border px-3.5 py-2 font-body text-body-md">
+            </label>
+
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-lg text-on-elevated-card">Category *</span>
+                <select id="f-category" class="w-full rounded-DEFAULT border border-subtle-border px-3 py-2 font-body text-body-md">
+                  <option value="Beginner &amp; HKCL">Beginner &amp; HKCL</option>
+                  <option value="Tally &amp; Tax">Tally &amp; Tax</option>
+                  <option value="Govt Job / SETC">Govt Job / SETC</option>
+                  <option value="Programming">Programming</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-lg text-on-elevated-card">Status *</span>
+                <select id="f-status" class="w-full rounded-DEFAULT border border-subtle-border px-3 py-2 font-body text-body-md">
+                  <option value="Active">Active</option>
+                  <option value="Paused">Paused</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-lg text-on-elevated-card">Duration *</span>
+                <input id="f-duration" type="text" required placeholder="e.g. 3 mo" class="w-full rounded-DEFAULT border border-subtle-border px-3 py-2 font-mono text-mono-md">
+              </label>
+
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-label-lg text-on-elevated-card">Fee (₹) *</span>
+                <input id="f-fee" type="text" required placeholder="e.g. ₹6,000" class="w-full rounded-DEFAULT border border-subtle-border px-3 py-2 font-mono text-mono-md">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-lg text-on-elevated-card">Card Thumbnail *</span>
+              <select id="f-thumb" class="w-full rounded-DEFAULT border border-subtle-border px-3 py-2 font-body text-body-md">
+                <option value="../../images/thumb_hkcl.jpg">HKCL / Office Lab Thumbnail</option>
+                <option value="../../images/thumb_tally.jpg">TallyPrime &amp; GST Thumbnail</option>
+                <option value="../../images/thumb_setc.jpg">SETC &amp; Typing Thumbnail</option>
+                <option value="../../images/thumb_coding.jpg">Programming &amp; Coding Thumbnail</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-lg text-on-elevated-card">2-Line Description *</span>
+              <textarea id="f-desc" rows="3" required placeholder="Concise course overview..." class="w-full rounded-DEFAULT border border-subtle-border px-3.5 py-2 font-body text-body-md"></textarea>
+            </label>
+
+            <div class="flex items-center gap-2 pt-2">
+              <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-royal-cobalt text-on-royal-cobalt font-label text-label-lg hover:bg-royal-cobalt-hover transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+                <span id="form-submit-text">Save Course</span>
+              </button>
+              <button id="cancel-edit-btn" type="button" onclick="resetCourseForm()" class="hidden px-4 py-2.5 rounded-DEFAULT border border-subtle-border bg-elevated-card text-muted-text font-label text-label-lg hover:bg-surface-subtle">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <div class="xl:col-span-8 bg-elevated-card border border-subtle-border rounded-xl p-6 shadow-sm flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-on-elevated-card">Published Courses</h2>
+            <span class="font-body text-body-sm text-muted-text">Syncs to Public Website &amp; Courses Screen</span>
+          </div>
+          <div id="courses-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 2: CLASSROOM & DAILY BATCHES MANAGER                           -->
+      <!-- =================================================================== -->
+      <section id="view-batches" class="admin-panel hidden flex flex-col gap-6">
+        <div class="bg-elevated-card border border-subtle-border rounded-xl p-6 shadow-sm flex flex-col gap-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h2 class="font-headline text-title-lg text-on-elevated-card">Daily Lab Batches (8:30 AM – 5:30 PM)</h2>
+              <p class="font-body text-body-sm text-muted-text">Manage batch availability and seat status shown on the Classroom &amp; Labs screen.</p>
+            </div>
+            <span class="px-3 py-1.5 rounded-full bg-cobalt-tint text-on-cobalt-tint font-mono text-mono-sm tabular-nums">1:1 PC RATIO · 24 WORKSTATIONS</span>
+          </div>
+          <div id="batches-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 3: CAREER PATHS MANAGER                                        -->
+      <!-- =================================================================== -->
+      <section id="view-careers" class="admin-panel hidden flex flex-col gap-6">
+        <div class="bg-elevated-card border border-subtle-border rounded-xl p-6 shadow-sm flex flex-col gap-5">
+          <div>
+            <h2 class="font-headline text-title-lg text-on-elevated-card">Career Tracks &amp; Roadmaps</h2>
+            <p class="font-body text-body-sm text-muted-text">Edit recommended course tracks and descriptions published on the Career Path screen.</p>
+          </div>
+          <div id="careers-list" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 4: STUDENT REVIEWS MANAGER                                     -->
+      <!-- =================================================================== -->
+      <section id="view-reviews" class="admin-panel hidden grid grid-cols-1 xl:grid-cols-12 gap-8 items-start">
+        <div class="xl:col-span-4 bg-elevated-card border border-subtle-border rounded-xl p-6 shadow-sm">
+          <h2 class="font-headline text-title-lg text-on-elevated-card mb-4">Add Verified Review</h2>
+          <form id="review-form" class="flex flex-col gap-4">
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-lg text-on-elevated-card">Student Name *</span>
+              <input id="r-name" type="text" required placeholder="e.g. Pooja Ahlawat" class="w-full rounded-DEFAULT border border-subtle-border px-3.5 py-2 font-body text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-lg text-on-elevated-card">Course Completed *</span>
+              <input id="r-course" type="text" required placeholder="e.g. TallyPrime &amp; GST" class="w-full rounded-DEFAULT border border-subtle-border px-3.5 py-2 font-body text-body-md">
+            </label>
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-label-lg text-on-elevated-card">Google Review Quote *</span>
+              <textarea id="r-quote" rows="3" required placeholder="Student feedback..." class="w-full rounded-DEFAULT border border-subtle-border px-3.5 py-2 font-body text-body-md"></textarea>
+            </label>
+            <button type="submit" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-royal-cobalt text-on-royal-cobalt font-label text-label-lg hover:bg-royal-cobalt-hover">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_comment</span>
+              <span>Publish Review</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="xl:col-span-8 bg-elevated-card border border-subtle-border rounded-xl p-6 shadow-sm flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-on-elevated-card">Google Reviews Feed</h2>
+            <span class="font-mono text-mono-sm text-amber-text tabular-nums">4.9★ · 181 TOTAL</span>
+          </div>
+          <div id="reviews-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 5: ENQUIRIES INBOX PANEL                                       -->
+      <!-- =================================================================== -->
+      <section id="view-enquiries" class="admin-panel hidden flex flex-col gap-6">
+        <div class="bg-elevated-card border border-subtle-border rounded-xl p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="setFilter(&#39;All&#39;)" data-filter="All" class="filter-pill px-4 py-1.5 rounded-full font-label text-label-lg bg-royal-cobalt text-on-royal-cobalt">All</button>
+            <button type="button" onclick="setFilter(&#39;New&#39;)" data-filter="New" class="filter-pill px-4 py-1.5 rounded-full font-label text-label-lg bg-surface-subtle text-on-surface-subtle">New</button>
+            <button type="button" onclick="setFilter(&#39;Contacted&#39;)" data-filter="Contacted" class="filter-pill px-4 py-1.5 rounded-full font-label text-label-lg bg-surface-subtle text-on-surface-subtle">Contacted</button>
+            <button type="button" onclick="setFilter(&#39;Enrolled&#39;)" data-filter="Enrolled" class="filter-pill px-4 py-1.5 rounded-full font-label text-label-lg bg-surface-subtle text-on-surface-subtle">Enrolled</button>
+          </div>
+          <div class="relative w-full md:w-80">
+            <span class="material-symbols-outlined absolute left-3 top-2.5 text-subtle-text text-title-md pointer-events-none" aria-hidden="true">search</span>
+            <input id="search-input" type="search" oninput="renderEnquiries()" placeholder="Search student, phone, or course..." class="w-full rounded-DEFAULT border border-subtle-border pl-10 pr-3.5 py-2 font-body text-body-md">
+          </div>
+        </div>
+        <div id="enquiries-list" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- VIEW 6: CONTACT & GLOBAL SITE INFO                                  -->
+      <!-- =================================================================== -->
+      <section id="view-settings" class="admin-panel hidden bg-elevated-card border border-subtle-border rounded-xl p-6 md:p-8 shadow-sm max-w-4xl">
+        <h2 class="font-headline text-title-lg text-on-elevated-card mb-2">Global Center &amp; Contact Settings</h2>
+        <p class="font-body text-body-sm text-muted-text mb-6">Changes update the Contact screen, sticky headers, and site-wide footer.</p>
+        <form id="settings-form" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-lg text-on-elevated-card">Admissions Phone</span>
+            <input id="s-phone" type="text" class="w-full rounded-DEFAULT border border-subtle-border px-3.5 py-2 font-mono text-mono-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-lg text-on-elevated-card">Enquiry Email</span>
+            <input id="s-email" type="email" class="w-full rounded-DEFAULT border border-subtle-border px-3.5 py-2 font-mono text-mono-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-lg text-on-elevated-card">Center Hours</span>
+            <input id="s-hours" type="text" class="w-full rounded-DEFAULT border border-subtle-border px-3.5 py-2 font-mono text-mono-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-lg text-on-elevated-card">Trained Alumni Stat</span>
+            <input id="s-alumni" type="text" class="w-full rounded-DEFAULT border border-subtle-border px-3.5 py-2 font-mono text-mono-md">
+          </label>
+          <label class="flex flex-col gap-1 md:col-span-2">
+            <span class="font-label text-label-lg text-on-elevated-card">Campus Address</span>
+            <textarea id="s-address" rows="2" class="w-full rounded-DEFAULT border border-subtle-border px-3.5 py-2 font-body text-body-md"></textarea>
+          </label>
+          <div id="settings-toast" class="hidden md:col-span-2 p-3 rounded-DEFAULT bg-success-tint text-on-success-tint font-body text-body-sm">
+            Site settings saved and synced across all screens.
+          </div>
+          <div class="md:col-span-2">
+            <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-DEFAULT bg-royal-cobalt text-on-royal-cobalt font-label text-label-lg hover:bg-royal-cobalt-hover">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+              <span>Save Global Settings</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <script data-stitch-original-script="b2738e2751235a69===../../images/thumb_hkcl.jpg|||c35e214cdbda2908===../../images/thumb_tally.jpg|||8e9fc1f9f3180cb0===../../images/thumb_setc.jpg|||a7b45894906ff759===../../images/thumb_coding.jpg|||b2738e2751235a69===../../images/thumb_hkcl.jpg|||b2738e2751235a69===../../images/thumb_hkcl.jpg|||b2738e2751235a69===../../images/thumb_hkcl.jpg|||b2738e2751235a69===../../images/thumb_hkcl.jpg|||b2738e2751235a69===../../images/thumb_hkcl.jpg|||c35e214cdbda2908===../../images/thumb_tally.jpg|||c35e214cdbda2908===../../images/thumb_tally.jpg|||c35e214cdbda2908===../../images/thumb_tally.jpg|||c35e214cdbda2908===../../images/thumb_tally.jpg|||8e9fc1f9f3180cb0===../../images/thumb_setc.jpg|||a7b45894906ff759===../../images/thumb_coding.jpg|||a7b45894906ff759===../../images/thumb_coding.jpg|||b2738e2751235a69===../../images/thumb_hkcl.jpg|||b2738e2751235a69===../../images/thumb_hkcl.jpg">
+    const THUMB_BY_CAT = {
+      'Beginner & HKCL': 'https://lh3.googleusercontent.com/aida/ALJJyrAS0CR9-3iiujL_1oXFxSOBI-TmynEjeJsrwQVN3hzMIz2HDTap8PQXxTeFYcN8kEEnT5VY4Iax831pI-R0mr_OyBm2oKeTVfwlMA1vbw8yj7Trae2ZuykCOVJ36pZWML3bADMrhOsa-ZvKqglJylLySAOt_Nhvap1g1xcXsTv0AigcNFiuK-9JoMEBTw_qmFf4H7Wv1mEL8s_wJjWfmYCWleXnvqXO7gvp376y77t9FnJfwg',
+      'Tally & Tax': 'https://lh3.googleusercontent.com/aida/ALJJyrAkheSRzd_8yQCUtwUEV6Q6lDMSM1wRfInTqBwFMhthn_6L8mNzZSqDrrADCGtUWOCQpydhV2LbyujhAxntkx9C_ySkDAG00iPU7CbDAyx6bL0RExeLwp_b1dYolvNr1tgKEATBgXXTgnR3kcwES8YFRSEHBxGlCtxJ-E5UTWDVfC4FbFeEopti3YXnU99KA6ex7ZiR8tKD3giTWw9kjGbQtpGxbNx_jfbaAgyFoekED5zxhl-L',
+      'Govt Job / SETC': 'https://lh3.googleusercontent.com/aida/ALJJyrCCVGEHiv0zm0udua6gcewVk4SNLIpMuRxnd3w8NYodMk13ooqTvbmrfi6PiDTutHlv1M8aTElvMd62CgcIlqY6WuKcRkTK3LPoZpMKzwvuy6_ZaqjB5hHu9LANuvUnp6pmz6aNexZ3j5G3-eXHQSgLYM2A4B8JYI9CMuSNhUJ93a9GkXyrkd1pDmWd8yXVY7fheFE73-E7G79074YvsNKpe3oTa8pYXbylKccHAv-QNi7n6fA',
+      'Programming': 'https://lh3.googleusercontent.com/aida/ALJJyrBmVHW-2UwgO7J7Shdd_vw7eFUONlwkhZhfB68_iOHd77oDc_p9YqVb2buw4CfM6FrLwnM1erlVRlLfg1U6CGez1e7KxUhfCT7wNF5kjD5g3ZEnj6GKg1MptqKlpIMP0eAUcABKU9HBS41_-USwKfgNaVIr6zKQjLniIwPdzMeiKcJRnFinq_na0PuEz2R2arx_--gsb4cs1jawx_zvEvT7kEB7-MxCUVXG1CHwFRIg23EfYVz6mQ'
+    };
+
+    const DEFAULT_COURSES = [
+      { id: 'c1', title: 'Basic Computer', category: 'Beginner & HKCL', duration: '2 mo', fee: '₹4,000', desc: 'Essential computer fundamentals, Windows, typing, email, and practical file management for beginners.', status: 'Active', thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrAS0CR9-3iiujL_1oXFxSOBI-TmynEjeJsrwQVN3hzMIz2HDTap8PQXxTeFYcN8kEEnT5VY4Iax831pI-R0mr_OyBm2oKeTVfwlMA1vbw8yj7Trae2ZuykCOVJ36pZWML3bADMrhOsa-ZvKqglJylLySAOt_Nhvap1g1xcXsTv0AigcNFiuK-9JoMEBTw_qmFf4H7Wv1mEL8s_wJjWfmYCWleXnvqXO7gvp376y77t9FnJfwg' },
+      { id: 'c2', title: 'HS-CIT', category: 'Beginner & HKCL', duration: '3 mo', fee: '₹6,000', desc: 'Haryana State Certificate in IT by HKCL covering MS Office, internet skills, and digital literacy.', status: 'Active', thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrAS0CR9-3iiujL_1oXFxSOBI-TmynEjeJsrwQVN3hzMIz2HDTap8PQXxTeFYcN8kEEnT5VY4Iax831pI-R0mr_OyBm2oKeTVfwlMA1vbw8yj7Trae2ZuykCOVJ36pZWML3bADMrhOsa-ZvKqglJylLySAOt_Nhvap1g1xcXsTv0AigcNFiuK-9JoMEBTw_qmFf4H7Wv1mEL8s_wJjWfmYCWleXnvqXO7gvp376y77t9FnJfwg' },
+      { id: 'c3', title: 'HCOC', category: 'Beginner & HKCL', duration: '3 mo', fee: '₹6,000', desc: 'Haryana Certificate in Office Computing focused on Word, Excel formulas, and PowerPoint workflows.', status: 'Active', thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrAS0CR9-3iiujL_1oXFxSOBI-TmynEjeJsrwQVN3hzMIz2HDTap8PQXxTeFYcN8kEEnT5VY4Iax831pI-R0mr_OyBm2oKeTVfwlMA1vbw8yj7Trae2ZuykCOVJ36pZWML3bADMrhOsa-ZvKqglJylLySAOt_Nhvap1g1xcXsTv0AigcNFiuK-9JoMEBTw_qmFf4H7Wv1mEL8s_wJjWfmYCWleXnvqXO7gvp376y77t9FnJfwg' },
+      { id: 'c4', title: 'HS-CIT(A)', category: 'Beginner & HKCL', duration: '6 mo', fee: '₹12,000', desc: 'Advanced IT & office automation track with spreadsheet analytics, database basics, and lab projects.', status: 'Active', thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrAS0CR9-3iiujL_1oXFxSOBI-TmynEjeJsrwQVN3hzMIz2HDTap8PQXxTeFYcN8kEEnT5VY4Iax831pI-R0mr_OyBm2oKeTVfwlMA1vbw8yj7Trae2ZuykCOVJ36pZWML3bADMrhOsa-ZvKqglJylLySAOt_Nhvap1g1xcXsTv0AigcNFiuK-9JoMEBTw_qmFf4H7Wv1mEL8s_wJjWfmYCWleXnvqXO7gvp376y77t9FnJfwg' },
+      { id: 'c5', title: 'HS-CIT(A+)', category: 'Beginner & HKCL', duration: '1 yr', fee: '₹24,000', desc: 'Comprehensive 1-year career diploma combining advanced IT, accounting tools, and coding foundations.', status: 'Active', thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrAS0CR9-3iiujL_1oXFxSOBI-TmynEjeJsrwQVN3hzMIz2HDTap8PQXxTeFYcN8kEEnT5VY4Iax831pI-R0mr_OyBm2oKeTVfwlMA1vbw8yj7Trae2ZuykCOVJ36pZWML3bADMrhOsa-ZvKqglJylLySAOt_Nhvap1g1xcXsTv0AigcNFiuK-9JoMEBTw_qmFf4H7Wv1mEL8s_wJjWfmYCWleXnvqXO7gvp376y77t9FnJfwg' },
+      { id: 'c6', title: 'TallyEssential', category: 'Tally & Tax', duration: '3 mo', fee: '₹6,500', desc: 'Official Tally Education certification covering company creation, vouchers, inventory, and billing.', status: 'Active', thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrAkheSRzd_8yQCUtwUEV6Q6lDMSM1wRfInTqBwFMhthn_6L8mNzZSqDrrADCGtUWOCQpydhV2LbyujhAxntkx9C_ySkDAG00iPU7CbDAyx6bL0RExeLwp_b1dYolvNr1tgKEATBgXXTgnR3kcwES8YFRSEHBxGlCtxJ-E5UTWDVfC4FbFeEopti3YXnU99KA6ex7ZiR8tKD3giTWw9kjGbQtpGxbNx_jfbaAgyFoekED5zxhl-L' },
+      { id: 'c7', title: 'TallyProfessional', category: 'Tally & Tax', duration: '6 mo', fee: '₹11,500', desc: 'Complete business accounting, payroll, banking reconciliation, and statutory compliance in TallyPrime.', status: 'Active', thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrAkheSRzd_8yQCUtwUEV6Q6lDMSM1wRfInTqBwFMhthn_6L8mNzZSqDrrADCGtUWOCQpydhV2LbyujhAxntkx9C_ySkDAG00iPU7CbDAyx6bL0RExeLwp_b1dYolvNr1tgKEATBgXXTgnR3kcwES8YFRSEHBxGlCtxJ-E5UTWDVfC4FbFeEopti3YXnU99KA6ex7ZiR8tKD3giTWw9kjGbQtpGxbNx_jfbaAgyFoekED5zxhl-L' },
+      { id: 'c8', title: 'GST using TallyPrime', category: 'Tally & Tax', duration: '2 mo', fee: '₹5,500', desc: 'Hands-on GST return filing, e-way bills, e-invoicing, and GSTR-1/3B reconciliation on live cases.', status: 'Active', thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrAkheSRzd_8yQCUtwUEV6Q6lDMSM1wRfInTqBwFMhthn_6L8mNzZSqDrrADCGtUWOCQpydhV2LbyujhAxntkx9C_ySkDAG00iPU7CbDAyx6bL0RExeLwp_b1dYolvNr1tgKEATBgXXTgnR3kcwES8YFRSEHBxGlCtxJ-E5UTWDVfC4FbFeEopti3YXnU99KA6ex7ZiR8tKD3giTWw9kjGbQtpGxbNx_jfbaAgyFoekED5zxhl-L' },
+      { id: 'c9', title: 'TDS using Tally', category: 'Tally & Tax', duration: '1.5 mo', fee: '₹4,500', desc: 'Practical TDS deduction, challan payments, and quarterly return preparation using TallyPrime.', status: 'Active', thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrAkheSRzd_8yQCUtwUEV6Q6lDMSM1wRfInTqBwFMhthn_6L8mNzZSqDrrADCGtUWOCQpydhV2LbyujhAxntkx9C_ySkDAG00iPU7CbDAyx6bL0RExeLwp_b1dYolvNr1tgKEATBgXXTgnR3kcwES8YFRSEHBxGlCtxJ-E5UTWDVfC4FbFeEopti3YXnU99KA6ex7ZiR8tKD3giTWw9kjGbQtpGxbNx_jfbaAgyFoekED5zxhl-L' },
+      { id: 'c10', title: 'SETC Exam & Typing', category: 'Govt Job / SETC', duration: '3 mo', fee: '₹5,000', desc: 'Haryana Govt SETC Part-I exemption guidance and Part-II English/Hindi speed typing lab drills.', status: 'Active', thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrCCVGEHiv0zm0udua6gcewVk4SNLIpMuRxnd3w8NYodMk13ooqTvbmrfi6PiDTutHlv1M8aTElvMd62CgcIlqY6WuKcRkTK3LPoZpMKzwvuy6_ZaqjB5hHu9LANuvUnp6pmz6aNexZ3j5G3-eXHQSgLYM2A4B8JYI9CMuSNhUJ93a9GkXyrkd1pDmWd8yXVY7fheFE73-E7G79074YvsNKpe3oTa8pYXbylKccHAv-QNi7n6fA' },
+      { id: 'c11', title: 'C & C++', category: 'Programming', duration: '3 mo', fee: '₹6,500', desc: 'Structured programming logic, pointers, arrays, and object-oriented C++ for college and tech careers.', status: 'Active', thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrBmVHW-2UwgO7J7Shdd_vw7eFUONlwkhZhfB68_iOHd77oDc_p9YqVb2buw4CfM6FrLwnM1erlVRlLfg1U6CGez1e7KxUhfCT7wNF5kjD5g3ZEnj6GKg1MptqKlpIMP0eAUcABKU9HBS41_-USwKfgNaVIr6zKQjLniIwPdzMeiKcJRnFinq_na0PuEz2R2arx_--gsb4cs1jawx_zvEvT7kEB7-MxCUVXG1CHwFRIg23EfYVz6mQ' },
+      { id: 'c12', title: 'Python', category: 'Programming', duration: '3 mo', fee: '₹7,500', desc: 'Modern Python syntax, data structures, file handling, and real-world automation mini-projects.', status: 'Active', thumb: 'https://lh3.googleusercontent.com/aida/ALJJyrBmVHW-2UwgO7J7Shdd_vw7eFUONlwkhZhfB68_iOHd77oDc_p9YqVb2buw4CfM6FrLwnM1erlVRlLfg1U6CGez1e7KxUhfCT7wNF5kjD5g3ZEnj6GKg1MptqKlpIMP0eAUcABKU9HBS41_-USwKfgNaVIr6zKQjLniIwPdzMeiKcJRnFinq_na0PuEz2R2arx_--gsb4cs1jawx_zvEvT7kEB7-MxCUVXG1CHwFRIg23EfYVz6mQ' }
+    ];
+
+    const DEFAULT_BATCHES = [
+      { id: 'b1', name: 'Batch 1 · Morning', time: '8:30 AM – 10:00 AM', seats: '18/24', status: 'Open' },
+      { id: 'b2', name: 'Batch 2 · Mid-Morning', time: '10:00 AM – 11:30 AM', seats: '20/24', status: 'Open' },
+      { id: 'b3', name: 'Batch 3 · Noon', time: '11:30 AM – 1:00 PM', seats: '14/24', status: 'Open' },
+      { id: 'b4', name: 'Batch 4 · Afternoon', time: '1:00 PM – 2:30 PM', seats: '12/24', status: 'Open' },
+      { id: 'b5', name: 'Batch 5 · Late Afternoon', time: '2:30 PM – 4:00 PM', seats: '19/24', status: 'Open' },
+      { id: 'b6', name: 'Batch 6 · Evening', time: '4:00 PM – 5:30 PM', seats: '22/24', status: 'Fast Filling' }
+    ];
+
+    const DEFAULT_CAREERS = [
+      { id: 'cr1', tag: 'Track 01 · Govt Jobs & SETC', title: 'Haryana Govt & SETC Part-I Exemption', courses: 'HS-CIT (3 mo) + SETC Typing', desc: 'Complete HS-CIT (HKCL) for SETC Part-I exemption alongside English & Hindi speed typing.' },
+      { id: 'cr2', tag: 'Track 02 · Accounting & Tax', title: 'TallyPrime, GST & TDS Specialist', courses: 'TallyProfessional (6 mo) + GST', desc: 'Official Tally Education certification covering live GST filing, e-invoicing, and TDS compliance.' },
+      { id: 'cr3', tag: 'Track 03 · Office & IT Diploma', title: 'HKCL Office Automation & MIS', courses: 'HS-CIT(A) / HS-CIT(A+)', desc: 'Master Excel formulas, pivot tables, Word documentation, and PowerPoint reporting.' },
+      { id: 'cr4', tag: 'Track 04 · Software & Coding', title: 'C, C++ & Python Developer Foundation', courses: 'C & C++ (3 mo) + Python (3 mo)', desc: 'Build strong algorithmic logic, OOP mastery, and Python automation projects.' }
+    ];
+
+    const DEFAULT_REVIEWS = [
+      { id: 'r1', name: 'Yogita Kaushik', course: 'TallyPrime & GST', quote: 'Best computer institute in Bhiwani. Teachers explain every Tally voucher and GST entry patiently on individual computers.', visible: true },
+      { id: 'r2', name: 'Mohit Kaushik', course: 'HS-CIT (HKCL)', quote: 'Completed my HS-CIT certification with 1:1 lab practice. Very supportive staff and flexible batch timings near Old Bus Stand.', visible: true },
+      { id: 'r3', name: 'Priya Tanwar', course: 'SETC & Typing', quote: 'Clear guidance for SETC Part-I exemption and daily typing speed practice helped me clear my exam confidently.', visible: true },
+      { id: 'r4', name: 'Sahil Verma', course: 'C & C++ / Python', quote: 'Practical coding sessions instead of just theory notes. My college programming concepts became crystal clear at NCTC.', visible: true }
+    ];
+
+    const DEFAULT_ENQUIRIES = [
+      { id: 'e1', name: 'Aman Sangwan', phone: '+91 98124 44210', email: 'aman.sangwan@gmail.com', course: 'HS-CIT', batch: '8:30 AM – 10:00 AM', message: 'Need HS-CIT for Haryana Clerk SETC Part-I exemption.', status: 'New', notes: 'Call back before 11 AM.', date: '2026-12-09' },
+      { id: 'e2', name: 'Ritu Verma', phone: '+91 94162 88301', email: 'ritu.verma21@gmail.com', course: 'GST using TallyPrime', batch: '10:00 AM – 11:30 AM', message: 'Looking for practical GST return filing classes.', status: 'Contacted', notes: 'Scheduled demo session for tomorrow 10 AM.', date: '2026-12-08' },
+      { id: 'e3', name: 'Karan Chauhan', phone: '+91 99911 50422', email: 'karan.chauhan@gmail.com', course: 'Python', batch: '4:00 PM – 5:30 PM', message: 'B.Sc CS student, want evening batch for Python.', status: 'Enrolled', notes: 'Fee receipt #412 issued. Assigned Lab PC-09.', date: '2026-12-06' }
+    ];
+
+    const DEFAULT_SETTINGS = {
+      phone: '+91 99929 99588',
+      email: 'tally.bhiwani9@gmail.com',
+      hours: 'Mon–Sat · 8:00 AM – 7:00 PM',
+      alumni: '30,000+ Trained',
+      address: 'Near Old Bus Stand, opp. Civil Line Police Station, behind Ashoka Medical Hall, Adarsh Nagar, Bhiwani, Haryana 127021'
+    };
+
+    function safeLoad(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) { return fallback; }
+    }
+    function safeSave(key, val) {
+      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+    }
+
+    let courses = safeLoad('nctc_courses_v1', DEFAULT_COURSES);
+    let batches = safeLoad('nctc_batches_v1', DEFAULT_BATCHES);
+    let careers = safeLoad('nctc_careers_v1', DEFAULT_CAREERS);
+    let reviews = safeLoad('nctc_reviews_v1', DEFAULT_REVIEWS);
+    let enquiries = safeLoad('nctc_enquiries_v1', DEFAULT_ENQUIRIES);
+    let settings = safeLoad('nctc_settings_v1', DEFAULT_SETTINGS);
+    let currentFilter = 'All';
+
+    const VIEW_META = {
+      courses: { title: 'Courses Catalog', screen: 'Public Website & Courses Screen' },
+      batches: { title: 'Classroom & Daily Batches', screen: 'Classroom & Labs Screen' },
+      careers: { title: 'Career Paths & Roadmaps', screen: 'Career Path Screen' },
+      reviews: { title: 'Student Reviews', screen: 'Reviews Screen & Marquee' },
+      enquiries: { title: 'Enquiries Inbox', screen: 'Contact & Public Enquiry Form' },
+      settings: { title: 'Contact & Site Info', screen: 'All Screens (Header, Footer & Contact)' }
+    };
+
+    function switchView(view) {
+      document.querySelectorAll('.admin-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('view-' + view).classList.remove('hidden');
+      document.querySelectorAll('.admin-nav-btn').forEach(b => {
+        b.classList.remove('bg-royal-cobalt', 'text-on-royal-cobalt');
+        b.classList.add('text-on-slate-navy-soft', 'hover:bg-slate-navy-soft');
+      });
+      const activeBtn = document.getElementById('nav-' + view);
+      activeBtn.classList.add('bg-royal-cobalt', 'text-on-royal-cobalt');
+      activeBtn.classList.remove('text-on-slate-navy-soft', 'hover:bg-slate-navy-soft');
+      document.getElementById('page-title').textContent = VIEW_META[view].title;
+      document.getElementById('breadcrumb-screen').textContent = VIEW_META[view].screen;
+    }
+
+    function updateKPIs() {
+      document.getElementById('kpi-active-courses').textContent = courses.filter(c => c.status === 'Active').length;
+      document.getElementById('kpi-open-batches').textContent = batches.filter(b => b.status !== 'Full').length;
+      const newCount = enquiries.filter(e => e.status === 'New').length;
+      document.getElementById('kpi-new-leads').textContent = newCount;
+      document.getElementById('sidebar-new-count').textContent = newCount;
+      document.getElementById('kpi-reviews').textContent = reviews.filter(r => r.visible !== false).length;
+    }
+
+    // 1. COURSES
+    function renderCourses() {
+      document.getElementById('courses-list').innerHTML = courses.map(c => {
+        const thumb = c.thumb || THUMB_BY_CAT[c.category] || 'https://lh3.googleusercontent.com/aida/ALJJyrAS0CR9-3iiujL_1oXFxSOBI-TmynEjeJsrwQVN3hzMIz2HDTap8PQXxTeFYcN8kEEnT5VY4Iax831pI-R0mr_OyBm2oKeTVfwlMA1vbw8yj7Trae2ZuykCOVJ36pZWML3bADMrhOsa-ZvKqglJylLySAOt_Nhvap1g1xcXsTv0AigcNFiuK-9JoMEBTw_qmFf4H7Wv1mEL8s_wJjWfmYCWleXnvqXO7gvp376y77t9FnJfwg';
+        return `
+        <article class="border border-subtle-border rounded-lg overflow-hidden flex flex-col justify-between bg-daylight-canvas">
+          <div>
+            <img src="${thumb}" alt="${c.title}" class="w-full h-28 object-cover border-b border-subtle-border">
+            <div class="p-4 flex flex-col gap-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-cobalt-tint text-on-cobalt-tint font-label text-label-sm">${c.category}</span>
+                <span class="px-2.5 py-0.5 rounded-full font-label text-label-sm ${c.status === 'Active' ? 'bg-success-tint text-on-success-tint' : 'bg-surface-subtle text-muted-text'}">${c.status}</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-elevated-card">${c.title}</h3>
+              <p class="font-mono text-mono-sm text-royal-cobalt tabular-nums">${c.duration} · ${c.fee}</p>
+              <p class="font-body text-body-sm text-muted-text line-clamp-2">${c.desc}</p>
+            </div>
+          </div>
+          <div class="px-4 pb-4 flex items-center gap-2 pt-2 border-t border-subtle-border">
+            <button type="button" onclick="editCourse('${c.id}')" class="flex-1 px-3 py-1.5 rounded-DEFAULT bg-elevated-card border border-subtle-border font-label text-label-sm text-on-elevated-card hover:bg-surface-subtle">Edit</button>
+            <button type="button" onclick="deleteCourse('${c.id}')" class="px-3 py-1.5 rounded-DEFAULT bg-error-tint text-on-error-tint font-label text-label-sm hover:opacity-85">Delete</button>
+          </div>
+        </article>`;
+      }).join('');
+      updateKPIs();
+    }
+
+    document.getElementById('course-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const editId = document.getElementById('edit-id').value;
+      const item = {
+        id: editId || 'c' + Date.now(),
+        title: document.getElementById('f-title').value.trim(),
+        category: document.getElementById('f-category').value,
+        status: document.getElementById('f-status').value,
+        duration: document.getElementById('f-duration').value.trim(),
+        fee: document.getElementById('f-fee').value.trim(),
+        thumb: document.getElementById('f-thumb').value,
+        desc: document.getElementById('f-desc').value.trim()
+      };
+      courses = editId ? courses.map(c => c.id === editId ? item : c) : [item, ...courses];
+      safeSave('nctc_courses_v1', courses);
+      resetCourseForm();
+      renderCourses();
+    });
+
+    function editCourse(id) {
+      const c = courses.find(x => x.id === id);
+      if (!c) return;
+      document.getElementById('edit-id').value = c.id;
+      document.getElementById('f-title').value = c.title;
+      document.getElementById('f-category').value = c.category;
+      document.getElementById('f-status').value = c.status;
+      document.getElementById('f-duration').value = c.duration;
+      document.getElementById('f-fee').value = c.fee;
+      document.getElementById('f-thumb').value = c.thumb || THUMB_BY_CAT[c.category] || 'https://lh3.googleusercontent.com/aida/ALJJyrAS0CR9-3iiujL_1oXFxSOBI-TmynEjeJsrwQVN3hzMIz2HDTap8PQXxTeFYcN8kEEnT5VY4Iax831pI-R0mr_OyBm2oKeTVfwlMA1vbw8yj7Trae2ZuykCOVJ36pZWML3bADMrhOsa-ZvKqglJylLySAOt_Nhvap1g1xcXsTv0AigcNFiuK-9JoMEBTw_qmFf4H7Wv1mEL8s_wJjWfmYCWleXnvqXO7gvp376y77t9FnJfwg';
+      document.getElementById('f-desc').value = c.desc;
+      document.getElementById('form-heading').textContent = 'Edit Course';
+      document.getElementById('form-submit-text').textContent = 'Update Course';
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+    }
+    function resetCourseForm() {
+      document.getElementById('course-form').reset();
+      document.getElementById('edit-id').value = '';
+      document.getElementById('form-heading').textContent = 'Add New Course';
+      document.getElementById('form-submit-text').textContent = 'Save Course';
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
+    }
+    function deleteCourse(id) {
+      courses = courses.filter(c => c.id !== id);
+      safeSave('nctc_courses_v1', courses);
+      renderCourses();
+    }
+
+    // 2. BATCHES
+    function renderBatches() {
+      document.getElementById('batches-list').innerHTML = batches.map(b => `
+        <div class="border border-subtle-border rounded-lg p-4 bg-daylight-canvas flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h3 class="font-title text-title-md text-on-elevated-card">${b.name}</h3>
+              <p class="font-mono text-mono-sm text-royal-cobalt tabular-nums">${b.time}</p>
+            </div>
+            <select onchange="updateBatchStatus('${b.id}', this.value)" class="rounded-full border border-subtle-border px-2.5 py-1 font-label text-label-sm ${b.status === 'Open' ? 'bg-success-tint text-on-success-tint' : b.status === 'Fast Filling' ? 'bg-amber-tint text-on-amber-tint' : 'bg-error-tint text-on-error-tint'}">
+              <option value="Open" ${b.status === 'Open' ? 'selected' : ''}>Open</option>
+              <option value="Fast Filling" ${b.status === 'Fast Filling' ? 'selected' : ''}>Fast Filling</option>
+              <option value="Full" ${b.status === 'Full' ? 'selected' : ''}>Full</option>
+            </select>
+          </div>
+          <div class="flex items-center justify-between text-body-sm text-muted-text pt-2 border-t border-subtle-border">
+            <span>Occupied Workstations</span>
+            <span class="font-mono text-mono-sm text-on-elevated-card tabular-nums">${b.seats}</span>
+          </div>
+        </div>
+      `).join('');
+      updateKPIs();
+    }
+    function updateBatchStatus(id, status) {
+      batches = batches.map(b => b.id === id ? { ...b, status } : b);
+      safeSave('nctc_batches_v1', batches);
+      renderBatches();
+    }
+
+    // 3. CAREERS
+    function renderCareers() {
+      document.getElementById('careers-list').innerHTML = careers.map(cr => `
+        <article class="border border-subtle-border rounded-lg p-5 bg-daylight-canvas flex flex-col gap-3">
+          <span class="self-start px-2.5 py-0.5 rounded-full bg-cobalt-tint text-on-cobalt-tint font-label text-label-sm">${cr.tag}</span>
+          <input type="text" value="${cr.title.replace(/"/g, '&quot;')}" onchange="updateCareer('${cr.id}', 'title', this.value)" class="w-full rounded-DEFAULT border border-subtle-border bg-elevated-card px-3 py-1.5 font-title text-title-md">
+          <input type="text" value="${cr.courses.replace(/"/g, '&quot;')}" onchange="updateCareer('${cr.id}', 'courses', this.value)" class="w-full rounded-DEFAULT border border-subtle-border bg-elevated-card px-3 py-1.5 font-mono text-mono-sm text-royal-cobalt">
+          <textarea rows="2" onchange="updateCareer('${cr.id}', 'desc', this.value)" class="w-full rounded-DEFAULT border border-subtle-border bg-elevated-card px-3 py-1.5 font-body text-body-sm text-muted-text">${cr.desc}</textarea>
+        </article>
+      `).join('');
+    }
+    function updateCareer(id, field, val) {
+      careers = careers.map(cr => cr.id === id ? { ...cr, [field]: val } : cr);
+      safeSave('nctc_careers_v1', careers);
+    }
+
+    // 4. REVIEWS
+    function renderReviews() {
+      document.getElementById('reviews-list').innerHTML = reviews.map(r => `
+        <article class="border border-subtle-border rounded-lg p-4 bg-daylight-canvas flex flex-col justify-between gap-3">
+          <div class="flex flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-title text-title-md text-on-elevated-card">${r.name}</span>
+              <span class="font-label text-label-sm text-royal-cobalt">${r.course}</span>
+            </div>
+            <p class="font-body text-body-sm text-muted-text">"${r.quote}"</p>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-subtle-border">
+            <button type="button" onclick="toggleReview('${r.id}')" class="px-3 py-1 rounded-full font-label text-label-sm ${r.visible !== false ? 'bg-success-tint text-on-success-tint' : 'bg-surface-subtle text-muted-text'}">
+              ${r.visible !== false ? 'Published' : 'Hidden'}
+            </button>
+            <button type="button" onclick="deleteReview('${r.id}')" class="px-3 py-1 rounded-DEFAULT bg-error-tint text-on-error-tint font-label text-label-sm">Remove</button>
+          </div>
+        </article>
+      `).join('');
+      updateKPIs();
+    }
+    document.getElementById('review-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      reviews.unshift({
+        id: 'r' + Date.now(),
+        name: document.getElementById('r-name').value.trim(),
+        course: document.getElementById('r-course').value.trim(),
+        quote: document.getElementById('r-quote').value.trim(),
+        visible: true
+      });
+      safeSave('nctc_reviews_v1', reviews);
+      this.reset();
+      renderReviews();
+    });
+    function toggleReview(id) {
+      reviews = reviews.map(r => r.id === id ? { ...r, visible: r.visible === false } : r);
+      safeSave('nctc_reviews_v1', reviews);
+      renderReviews();
+    }
+    function deleteReview(id) {
+      reviews = reviews.filter(r => r.id !== id);
+      safeSave('nctc_reviews_v1', reviews);
+      renderReviews();
+    }
+
+    // 5. ENQUIRIES
+    function setFilter(f) {
+      currentFilter = f;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        const active = btn.getAttribute('data-filter') === f;
+        btn.className = `filter-pill px-4 py-1.5 rounded-full font-label text-label-lg ${active ? 'bg-royal-cobalt text-on-royal-cobalt' : 'bg-surface-subtle text-on-surface-subtle'}`;
+      });
+      renderEnquiries();
+    }
+    function updateStatus(id, status) {
+      enquiries = enquiries.map(e => e.id === id ? { ...e, status } : e);
+      safeSave('nctc_enquiries_v1', enquiries);
+      updateKPIs();
+      renderEnquiries();
+    }
+    function updateNotes(id, notes) {
+      enquiries = enquiries.map(e => e.id === id ? { ...e, notes } : e);
+      safeSave('nctc_enquiries_v1', enquiries);
+    }
+    function renderEnquiries() {
+      const q = (document.getElementById('search-input').value || '').toLowerCase();
+      const filtered = enquiries.filter(e => {
+        const mStatus = currentFilter === 'All' || e.status === currentFilter;
+        const mQuery = !q || e.name.toLowerCase().includes(q) || e.phone.toLowerCase().includes(q) || e.course.toLowerCase().includes(q);
+        return mStatus && mQuery;
+      });
+      document.getElementById('enquiries-list').innerHTML = filtered.map(e => `
+        <article class="bg-elevated-card border border-subtle-border rounded-xl p-5 shadow-sm flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <h3 class="font-title text-title-md text-on-elevated-card">${e.name}</h3>
+              <p class="font-mono text-mono-sm text-muted-text tabular-nums">${e.phone} · ${e.email}</p>
+            </div>
+            <select onchange="updateStatus('${e.id}', this.value)" class="rounded-full border border-subtle-border px-3 py-1 font-label text-label-sm ${e.status === 'Enrolled' ? 'bg-success-tint text-on-success-tint' : e.status === 'Contacted' ? 'bg-amber-tint text-on-amber-tint' : 'bg-cobalt-tint text-on-cobalt-tint'}">
+              <option value="New" ${e.status === 'New' ? 'selected' : ''}>New</option>
+              <option value="Contacted" ${e.status === 'Contacted' ? 'selected' : ''}>Contacted</option>
+              <option value="Enrolled" ${e.status === 'Enrolled' ? 'selected' : ''}>Enrolled</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 font-mono text-mono-sm text-royal-cobalt tabular-nums">
+            <span>${e.course}</span><span>·</span><span>${e.batch}</span><span>·</span><span class="text-muted-text">${e.date}</span>
+          </div>
+          <p class="font-body text-body-sm text-muted-text">${e.message}</p>
+          <input type="text" value="${e.notes.replace(/"/g, '&quot;')}" onchange="updateNotes('${e.id}', this.value)" placeholder="Add counselor note..." class="w-full rounded-DEFAULT border border-subtle-border bg-daylight-canvas px-3 py-1.5 font-body text-body-sm">
+        </article>
+      `).join('');
+    }
+
+    // 6. SETTINGS
+    function loadSettingsForm() {
+      document.getElementById('s-phone').value = settings.phone;
+      document.getElementById('s-email').value = settings.email;
+      document.getElementById('s-hours').value = settings.hours;
+      document.getElementById('s-alumni').value = settings.alumni;
+      document.getElementById('s-address').value = settings.address;
+    }
+    document.getElementById('settings-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      settings = {
+        phone: document.getElementById('s-phone').value.trim(),
+        email: document.getElementById('s-email').value.trim(),
+        hours: document.getElementById('s-hours').value.trim(),
+        alumni: document.getElementById('s-alumni').value.trim(),
+        address: document.getElementById('s-address').value.trim()
+      };
+      safeSave('nctc_settings_v1', settings);
+      document.getElementById('settings-toast').classList.remove('hidden');
+      setTimeout(() => document.getElementById('settings-toast').classList.add('hidden'), 3000);
+    });
+
+    renderCourses();
+    renderBatches();
+    renderCareers();
+    renderReviews();
+    renderEnquiries();
+    loadSettingsForm();
+    updateKPIs();
+  </script>
+
+
+</body></html>

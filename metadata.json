@@ -1,0 +1,6 @@
+{
+  "name": "National Computer Training Center (NCTC) — Bhiwani",
+  "description": "Practical computer, accounting, HKCL, SETC, and programming training institute in Adarsh Nagar, Bhiwani with interactive course catalog, lab schedules, reviews, enquiry desk, and admin portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

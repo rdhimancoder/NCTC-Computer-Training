@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NCTC Bhiwani — Master Admin Portal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'daylight-canvas': '#F7F9FC',
+            'on-daylight-canvas': '#0F172A',
+            'elevated-card': '#FFFFFF',
+            'on-elevated-card': '#0F172A',
+            'slate-navy': '#0F172A',
+            'on-slate-navy': '#FFFFFF',
+            'slate-navy-soft': '#131B2E',
+            'on-slate-navy-soft': '#DAE2FD',
+            'royal-cobalt': '#2563EB',
+            'on-royal-cobalt': '#FFFFFF',
+            'royal-cobalt-hover': '#1D4ED8',
+            'cobalt-tint': '#EEF0FF',
+            'on-cobalt-tint': '#002A78',
+            'warm-amber': '#D97706',
+            'on-warm-amber': '#191C1E',
+            'amber-tint': '#FFEDE3',
+            'on-amber-tint': '#6E3900',
+            'amber-text': '#904D00',
+            'surface-subtle': '#EFF1F4',
+            'on-surface-subtle': '#191C1E',
+            'muted-text': '#44474A',
+            'subtle-text': '#5B5F61',
+            'subtle-border': '#E0E3E6',
+            'navy-border': '#283044',
+            'success': '#15803D',
+            'on-success': '#FFFFFF',
+            'success-tint': '#DCFCE7',
+            'on-success-tint': '#14532D',
+            'error': '#BA1A1A',
+            'on-error': '#FFFFFF',
+            'error-tint': '#FFEDEA',
+            'on-error-tint': '#410002',
+          },
+          borderRadius: {
+            'sm': '6px',
+            'DEFAULT': '8px',
+            'md': '12px',
+            'lg': '16px',
+            'xl': '20px',
+            'full': '9999px',
+          },
+          fontFamily: {
+            'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+            'body': ['"Instrument Sans"', 'sans-serif'],
+            'label': ['"Instrument Sans"', 'sans-serif'],
+            'mono': ['"Source Code Pro"', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Source+Code+Pro:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 1.25rem;
+      height: 1.25rem;
+      font-size: 1.25rem;
+      line-height: 1 !important;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    /* Fixed Sidebar & Collapse/Expand States */
+    .admin-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 18rem; /* 288px */
+      z-index: 40;
+      transition: width 220ms cubic-bezier(0.2, 0, 0, 1), transform 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .admin-sidebar.is-collapsed {
+      width: 5.25rem; /* 84px */
+    }
+
+    .admin-sidebar.is-collapsed .sidebar-label,
+    .admin-sidebar.is-collapsed .sidebar-brand-text,
+    .admin-sidebar.is-collapsed .sidebar-group-label,
+    .admin-sidebar.is-collapsed .sidebar-badge,
+    .admin-sidebar.is-collapsed .sidebar-status-box {
+      display: none;
+    }
+
+    .admin-sidebar.is-collapsed .sidebar-brand-row {
+      justify-content: center;
+    }
+
+    .admin-sidebar.is-collapsed .admin-nav-btn {
+      justify-content: center;
+      padding-left: 0.625rem;
+      padding-right: 0.625rem;
+    }
+
+    .admin-main-shell {
+      margin-left: 18rem;
+      min-height: 100vh;
+      transition: margin-left 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+
+    .admin-main-shell.is-sidebar-collapsed {
+      margin-left: 5.25rem;
+    }
+
+    @media (max-width: 1023px) {
+      .admin-sidebar {
+        width: 18rem;
+        transform: translateX(-100%);
+      }
+      .admin-sidebar.is-mobile-open {
+        transform: translateX(0);
+      }
+      .admin-sidebar.is-collapsed {
+        width: 18rem;
+      }
+      .admin-sidebar.is-collapsed .sidebar-label,
+      .admin-sidebar.is-collapsed .sidebar-brand-text,
+      .admin-sidebar.is-collapsed .sidebar-group-label,
+      .admin-sidebar.is-collapsed .sidebar-badge {
+        display: initial;
+      }
+      .admin-sidebar.is-collapsed .sidebar-brand-row {
+        justify-content: flex-start;
+      }
+      .admin-sidebar.is-collapsed .admin-nav-btn {
+        justify-content: space-between;
+        padding-left: 0.875rem;
+        padding-right: 0.875rem;
+      }
+      .admin-main-shell,
+      .admin-main-shell.is-sidebar-collapsed {
+        margin-left: 0;
+      }
+    }
+
+    .sort-header-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-weight: 600;
+      cursor: pointer;
+      user-select: none;
+    }
+    .sort-header-btn:hover {
+      color: #2563EB;
+    }
+  </style>
+</head>
+<body class="bg-daylight-canvas text-on-daylight-canvas font-body antialiased overflow-x-hidden">
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobile-sidebar-backdrop" class="fixed inset-0 bg-slate-navy/60 z-30 hidden lg:hidden" onclick="toggleMobileSidebar(false)"></div>
+
+  <!-- FIXED EXECUTIVE SIDEBAR -->
+  <aside id="admin-sidebar" class="admin-sidebar bg-slate-navy text-on-slate-navy border-r border-navy-border p-4 lg:p-5 flex flex-col justify-between gap-6 overflow-y-auto">
+    <div class="flex flex-col gap-6">
+      <!-- Brand + Collapse/Expand Toggle -->
+      <div class="flex items-center justify-between gap-2 pb-4 border-b border-navy-border">
+        <div class="sidebar-brand-row flex items-center gap-3 min-w-0">
+          <div class="px-2.5 h-10 min-w-[46px] rounded-DEFAULT bg-royal-cobalt text-on-royal-cobalt flex items-center justify-center font-headline font-bold text-sm shrink-0">
+            N
+          </div>
+          <div class="sidebar-brand-text flex flex-col min-w-0">
+            <span class="font-headline font-bold text-base text-on-slate-navy leading-tight truncate">Master Admin</span>
+            <span class="font-mono text-xs text-on-slate-navy-soft tabular-nums truncate">BHIWANI · CMS v2.1</span>
+          </div>
+        </div>
+
+        <button
+          id="sidebar-collapse-btn"
+          type="button"
+          onclick="toggleSidebarCollapse()"
+          title="Collapse / Expand Sidebar"
+          aria-label="Collapse or expand sidebar"
+          class="hidden lg:inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-slate-navy-soft border border-navy-border text-on-slate-navy-soft hover:text-white hover:bg-royal-cobalt transition-colors shrink-0"
+        >
+          <span id="sidebar-collapse-icon" class="material-symbols-outlined">left_panel_close</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="toggleMobileSidebar(false)"
+          aria-label="Close sidebar menu"
+          class="lg:hidden inline-flex items-center justify-center w-8 h-8 rounded-DEFAULT bg-slate-navy-soft border border-navy-border text-on-slate-navy-soft hover:text-white"
+        >
+          <span class="material-symbols-outlined">close</span>
+        </button>
+      </div>
+
+      <!-- Navigation Groups -->
+      <div class="flex flex-col gap-5">
+        <div class="flex flex-col gap-1.5">
+          <span class="sidebar-group-label px-3 font-mono text-[11px] text-on-slate-navy-soft/70 uppercase tracking-wider">Admissions &amp; Roster</span>
+          <nav aria-label="Admissions Navigation" class="flex flex-col gap-1">
+            <button id="nav-students" type="button" onclick="switchView('students')" title="Students Registry" class="admin-nav-btn flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-slate-navy-soft hover:bg-slate-navy-soft font-label text-sm font-semibold text-left transition-colors">
+              <span class="flex items-center gap-3 min-w-0">
+                <span class="material-symbols-outlined" aria-hidden="true">group</span>
+                <span class="sidebar-label truncate">Students</span>
+              </span>
+              <span id="sidebar-student-count" class="sidebar-badge px-2 py-0.5 rounded-full bg-cobalt-tint text-on-cobalt-tint font-mono text-xs tabular-nums">0</span>
+            </button>
+
+            <button id="nav-enquiries" type="button" onclick="switchView('enquiries')" title="Enquiries Inbox" class="admin-nav-btn flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-slate-navy-soft hover:bg-slate-navy-soft font-label text-sm font-semibold text-left transition-colors">
+              <span class="flex items-center gap-3 min-w-0">
+                <span class="material-symbols-outlined" aria-hidden="true">inbox</span>
+                <span class="sidebar-label truncate">Enquiries Inbox</span>
+              </span>
+              <span id="sidebar-new-count" class="sidebar-badge px-2 py-0.5 rounded-full bg-warm-amber text-on-warm-amber font-mono text-xs tabular-nums">0</span>
+            </button>
+          </nav>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <span class="sidebar-group-label px-3 font-mono text-[11px] text-on-slate-navy-soft/70 uppercase tracking-wider">Screen Content</span>
+          <nav aria-label="Content Navigation" class="flex flex-col gap-1">
+            <button id="nav-courses" type="button" onclick="switchView('courses')" title="Courses Catalog" class="admin-nav-btn flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-DEFAULT bg-royal-cobalt text-on-royal-cobalt font-label text-sm font-semibold text-left transition-colors">
+              <span class="flex items-center gap-3 min-w-0">
+                <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
+                <span class="sidebar-label truncate">Courses Catalog</span>
+              </span>
+            </button>
+
+            <button id="nav-batches" type="button" onclick="switchView('batches')" title="Classroom & Batches" class="admin-nav-btn flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-slate-navy-soft hover:bg-slate-navy-soft font-label text-sm font-semibold text-left transition-colors">
+              <span class="flex items-center gap-3 min-w-0">
+                <span class="material-symbols-outlined" aria-hidden="true">computer</span>
+                <span class="sidebar-label truncate">Classroom &amp; Batches</span>
+              </span>
+            </button>
+
+            <button id="nav-careers" type="button" onclick="switchView('careers')" title="Career Paths" class="admin-nav-btn flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-slate-navy-soft hover:bg-slate-navy-soft font-label text-sm font-semibold text-left transition-colors">
+              <span class="flex items-center gap-3 min-w-0">
+                <span class="material-symbols-outlined" aria-hidden="true">route</span>
+                <span class="sidebar-label truncate">Career Paths</span>
+              </span>
+            </button>
+
+            <button id="nav-reviews" type="button" onclick="switchView('reviews')" title="Student Reviews" class="admin-nav-btn flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-slate-navy-soft hover:bg-slate-navy-soft font-label text-sm font-semibold text-left transition-colors">
+              <span class="flex items-center gap-3 min-w-0">
+                <span class="material-symbols-outlined" aria-hidden="true">reviews</span>
+                <span class="sidebar-label truncate">Student Reviews</span>
+              </span>
+            </button>
+
+            <button id="nav-settings" type="button" onclick="switchView('settings')" title="Contact & Site Info" class="admin-nav-btn flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-slate-navy-soft hover:bg-slate-navy-soft font-label text-sm font-semibold text-left transition-colors">
+              <span class="flex items-center gap-3 min-w-0">
+                <span class="material-symbols-outlined" aria-hidden="true">tune</span>
+                <span class="sidebar-label truncate">Contact &amp; Site Info</span>
+              </span>
+            </button>
+          </nav>
+        </div>
+      </div>
+    </div>
+
+    <!-- Connected Screens Status -->
+    <div class="sidebar-status-box flex flex-col gap-2 p-3.5 rounded-lg bg-slate-navy-soft border border-navy-border">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-success shrink-0"></span>
+        <span class="font-mono text-[11px] text-on-slate-navy font-semibold">LOCAL STORAGE SYNCED</span>
+      </div>
+      <p class="font-body text-xs text-on-slate-navy-soft leading-relaxed">
+        Courses, students, batches, and reviews persist locally and sync with the public site.
+      </p>
+    </div>
+  </aside>
+
+  <!-- MAIN WORKSPACE -->
+  <div id="admin-main-shell" class="admin-main-shell flex flex-col gap-6 sm:gap-8 p-4 sm:p-6 lg:p-8">
+
+    <!-- Top Header & KPI Strip -->
+    <header class="flex flex-col gap-5 sm:gap-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-subtle-border">
+        <div class="flex items-start sm:items-center gap-3">
+          <button
+            type="button"
+            onclick="toggleMobileSidebar(true)"
+            aria-label="Open navigation sidebar"
+            class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-DEFAULT bg-elevated-card border border-subtle-border text-on-elevated-card hover:bg-surface-subtle shrink-0"
+          >
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+
+          <div>
+            <div class="flex flex-wrap items-center gap-1.5 text-xs font-mono">
+              <span class="text-royal-cobalt font-semibold uppercase tracking-wider">NCTC Control Center</span>
+              <span class="text-muted-text">/</span>
+              <span id="breadcrumb-screen" class="text-muted-text truncate">Courses Catalog &amp; Recent Courses Table</span>
+            </div>
+            <h1 id="page-title" class="font-display font-bold text-2xl sm:text-3xl text-on-daylight-canvas mt-0.5">Courses Catalog</h1>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+          <span class="inline-flex items-center gap-2 px-3 py-2 rounded-DEFAULT bg-elevated-card border border-subtle-border font-mono text-xs text-muted-text tabular-nums">
+            <span class="w-2 h-2 rounded-full bg-success"></span>
+            <span>tally.bhiwani9@gmail.com</span>
+          </span>
+          <a href="index.html" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-DEFAULT bg-slate-navy text-on-slate-navy font-label text-xs sm:text-sm font-semibold hover:bg-slate-navy-soft transition-colors">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">open_in_new</span>
+            <span>Open Website</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 4 Executive KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div class="bg-elevated-card border border-subtle-border rounded-lg p-4 sm:p-5 flex items-center justify-between gap-3">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-xs font-semibold text-muted-text uppercase tracking-wide">Active Courses</span>
+            <span id="kpi-active-courses" class="font-mono font-bold text-2xl text-royal-cobalt tabular-nums">0</span>
+          </div>
+          <div class="w-11 h-11 rounded-DEFAULT bg-cobalt-tint text-on-cobalt-tint flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
+          </div>
+        </div>
+
+        <div class="bg-elevated-card border border-subtle-border rounded-lg p-4 sm:p-5 flex items-center justify-between gap-3">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-xs font-semibold text-muted-text uppercase tracking-wide">Enrolled Students</span>
+            <span id="kpi-enrolled-students" class="font-mono font-bold text-2xl text-on-elevated-card tabular-nums">0</span>
+          </div>
+          <div class="w-11 h-11 rounded-DEFAULT bg-surface-subtle text-on-surface-subtle flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" aria-hidden="true">school</span>
+          </div>
+        </div>
+
+        <div class="bg-elevated-card border border-subtle-border rounded-lg p-4 sm:p-5 flex items-center justify-between gap-3">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-xs font-semibold text-muted-text uppercase tracking-wide">New Leads</span>
+            <span id="kpi-new-leads" class="font-mono font-bold text-2xl text-amber-text tabular-nums">0</span>
+          </div>
+          <div class="w-11 h-11 rounded-DEFAULT bg-amber-tint text-on-amber-tint flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" aria-hidden="true">mark_email_unread</span>
+          </div>
+        </div>
+
+        <div class="bg-elevated-card border border-subtle-border rounded-lg p-4 sm:p-5 flex items-center justify-between gap-3">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-xs font-semibold text-muted-text uppercase tracking-wide">Published Reviews</span>
+            <span id="kpi-reviews" class="font-mono font-bold text-2xl text-success tabular-nums">0</span>
+          </div>
+          <div class="w-11 h-11 rounded-DEFAULT bg-success-tint text-on-success-tint flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined" aria-hidden="true">star</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 1: COURSES CATALOG + SORTABLE & PAGINATED RECENT COURSES TABLE  -->
+    <!-- ===================================================================== -->
+    <section id="view-courses" class="admin-panel flex flex-col gap-8">
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 sm:gap-8 items-start">
+        <!-- Add / Edit Course Form -->
+        <div class="xl:col-span-4 bg-elevated-card border border-subtle-border rounded-xl p-5 sm:p-6 shadow-sm">
+          <h2 id="form-heading" class="font-headline font-bold text-lg text-on-elevated-card mb-4">Add New Course</h2>
+          <form id="course-form" class="flex flex-col gap-4">
+            <input type="hidden" id="edit-id" value="">
+
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-sm font-semibold text-on-elevated-card">Course Title *</span>
+              <input id="f-title" type="text" required placeholder="e.g. TallyPrime + GST" class="w-full rounded-DEFAULT border border-subtle-border px-3.5 py-2 text-sm">
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-sm font-semibold text-on-elevated-card">Category *</span>
+                <select id="f-category" onchange="handleCourseCategoryChange()" class="w-full rounded-DEFAULT border border-subtle-border px-3 py-2 text-sm">
+                  <option value="Beginner & HKCL">Beginner &amp; HKCL</option>
+                  <option value="Tally & Tax">Tally &amp; Tax</option>
+                  <option value="Govt Job / SETC">Govt Job / SETC</option>
+                  <option value="Programming">Programming</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-sm font-semibold text-on-elevated-card">Status *</span>
+                <select id="f-status" class="w-full rounded-DEFAULT border border-subtle-border px-3 py-2 text-sm">
+                  <option value="Active">Active</option>
+                  <option value="Paused">Paused</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-sm font-semibold text-on-elevated-card">Duration *</span>
+                <input id="f-duration" type="text" required placeholder="e.g. 3 mo" class="w-full rounded-DEFAULT border border-subtle-border px-3 py-2 font-mono text-sm">
+              </label>
+
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-sm font-semibold text-on-elevated-card">Fee (₹) *</span>
+                <input id="f-fee" type="text" required placeholder="e.g. ₹6,000" class="w-full rounded-DEFAULT border border-subtle-border px-3 py-2 font-mono text-sm">
+              </label>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-sm font-semibold text-on-elevated-card">Course Photo (images/ Folder) *</span>
+                <select id="f-thumb" onchange="updateCoursePhotoPreview()" class="w-full rounded-DEFAULT border border-subtle-border px-3 py-2 text-sm">
+                  <option value="images/thumb_hkcl.jpg">images/thumb_hkcl.jpg (HKCL &amp; Basics)</option>
+                  <option value="images/thumb_tally.jpg">images/thumb_tally.jpg (Tally &amp; GST)</option>
+                  <option value="images/thumb_setc.jpg">images/thumb_setc.jpg (SETC &amp; Typing)</option>
+                  <option value="images/thumb_coding.jpg">images/thumb_coding.jpg (Programming)</option>
+                  <option value="images/lab_showcase.jpg">images/lab_showcase.jpg (Lab Mentorship)</option>
+                  <option value="images/hero_lab.jpg">images/hero_lab.jpg (Main Computer Lab)</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-xs font-semibold text-muted-text">Or Upload Custom Course Photograph</span>
+                <input id="f-photo-file" type="file" accept="image/*" onchange="handlePhotoUpload(event, 'course')" class="w-full text-xs text-muted-text file:mr-3 file:py-1.5 file:px-3 file:rounded-DEFAULT file:border file:border-subtle-border file:text-xs file:font-semibold file:bg-surface-subtle file:text-on-surface-subtle hover:file:bg-cobalt-tint">
+              </label>
+
+              <div class="flex items-center gap-3 p-2 rounded-DEFAULT bg-daylight-canvas border border-subtle-border">
+                <img id="f-photo-preview" src="images/thumb_hkcl.jpg" alt="Selected course photograph preview" class="w-16 h-12 object-cover rounded-sm border border-subtle-border shrink-0">
+                <span id="f-photo-label" class="font-mono text-xs text-muted-text truncate">images/thumb_hkcl.jpg</span>
+              </div>
+            </div>
+
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-sm font-semibold text-on-elevated-card">Short Description *</span>
+              <textarea id="f-desc" rows="3" required placeholder="Practical topics covered in this course..." class="w-full rounded-DEFAULT border border-subtle-border px-3.5 py-2 text-sm"></textarea>
+            </label>
+
+            <div class="flex items-center gap-2 pt-1">
+              <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-royal-cobalt text-on-royal-cobalt font-label text-sm font-semibold hover:bg-royal-cobalt-hover transition-colors">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">save</span>
+                <span id="form-submit-text">Save Course</span>
+              </button>
+              <button id="cancel-edit-btn" type="button" onclick="resetCourseForm()" class="hidden px-4 py-2.5 rounded-DEFAULT border border-subtle-border bg-elevated-card text-muted-text font-label text-sm font-semibold hover:bg-surface-subtle">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Course Cards Grid -->
+        <div class="xl:col-span-8 bg-elevated-card border border-subtle-border rounded-xl p-5 sm:p-6 shadow-sm flex flex-col gap-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h2 class="font-headline font-bold text-lg text-on-elevated-card">Published Courses (<span id="admin-course-count" class="tabular-nums">0</span>)</h2>
+            <span class="font-body text-xs text-muted-text">Uses images/ assets &amp; syncs with index.html</span>
+          </div>
+          <div id="courses-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- RECENT COURSES TABLE (SORTABLE HEADERS + PAGINATION) -->
+      <div class="bg-elevated-card border border-subtle-border rounded-xl p-5 sm:p-6 shadow-sm flex flex-col gap-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-headline font-bold text-lg text-on-elevated-card">Recent Courses Directory Table</h2>
+            <p class="font-body text-xs sm:text-sm text-muted-text">Click any column header to sort ascending/descending, search, or paginate records.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <input id="course-table-search" type="search" oninput="resetCourseTablePageAndRender()" placeholder="Filter courses..." class="rounded-DEFAULT border border-subtle-border px-3 py-1.5 text-sm w-full sm:w-56">
+            <select id="course-page-size" onchange="resetCourseTablePageAndRender()" aria-label="Courses per page" class="rounded-DEFAULT border border-subtle-border px-2.5 py-1.5 text-sm font-mono">
+              <option value="5">5 / page</option>
+              <option value="8" selected>8 / page</option>
+              <option value="12">12 / page</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto border border-subtle-border rounded-lg">
+          <table class="min-w-full divide-y divide-subtle-border text-left text-sm">
+            <thead class="bg-surface-subtle text-on-surface-subtle font-label text-xs uppercase tracking-wider">
+              <tr>
+                <th class="px-4 py-3">Photo</th>
+                <th class="px-4 py-3">
+                  <button type="button" onclick="sortCoursesTable('title')" class="sort-header-btn">
+                    <span>Course</span>
+                    <span id="sort-course-title" class="font-mono text-[11px] text-royal-cobalt">↕</span>
+                  </button>
+                </th>
+                <th class="px-4 py-3">
+                  <button type="button" onclick="sortCoursesTable('category')" class="sort-header-btn">
+                    <span>Category</span>
+                    <span id="sort-course-category" class="font-mono text-[11px] text-muted-text">↕</span>
+                  </button>
+                </th>
+                <th class="px-4 py-3">
+                  <button type="button" onclick="sortCoursesTable('duration')" class="sort-header-btn">
+                    <span>Duration</span>
+                    <span id="sort-course-duration" class="font-mono text-[11px] text-muted-text">↕</span>
+                  </button>
+                </th>
+                <th class="px-4 py-3">
+                  <button type="button" onclick="sortCoursesTable('feeNum')" class="sort-header-btn">
+                    <span>Fee</span>
+                    <span id="sort-course-feeNum" class="font-mono text-[11px] text-muted-text">↕</span>
+                  </button>
+                </th>
+                <th class="px-4 py-3">
+                  <button type="button" onclick="sortCoursesTable('status')" class="sort-header-btn">
+                    <span>Status</span>
+                    <span id="sort-course-status" class="font-mono text-[11px] text-muted-text">↕</span>
+                  </button>
+                </th>
+                <th class="px-4 py-3 text-right">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="recent-courses-tbody" class="divide-y divide-subtle-border bg-elevated-card"></tbody>
+          </table>
+        </div>
+
+        <div id="course-table-pagination" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 text-xs sm:text-sm text-muted-text"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: STUDENTS REGISTRY (ADD / EDIT / REMOVE + PHOTO + TABLE)      -->
+    <!-- ===================================================================== -->
+    <section id="view-students" class="admin-panel hidden flex flex-col gap-8">
+      <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 sm:gap-8 items-start">
+        <!-- Add / Edit Student Form -->
+        <div class="xl:col-span-4 bg-elevated-card border border-subtle-border rounded-xl p-5 sm:p-6 shadow-sm">
+          <h2 id="student-form-heading" class="font-headline font-bold text-lg text-on-elevated-card mb-4">Add New Student</h2>
+          <form id="student-form" class="flex flex-col gap-4">
+            <input type="hidden" id="student-edit-id" value="">
+
+            <label class="flex flex-col gap-1">
+              <span class="font-label text-sm font-semibold text-on-elevated-card">Student Full Name *</span>
+              <input id="st-name" type="text" required placeholder="e.g. Deepika Sheoran" class="w-full rounded-DEFAULT border border-subtle-border px-3.5 py-2 text-sm">
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-sm font-semibold text-on-elevated-card">Phone Number *</span>
+                <input id="st-phone" type="tel" required placeholder="+91 98120 11223" class="w-full rounded-DEFAULT border border-subtle-border px-3 py-2 font-mono text-sm">
+              </label>
+
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-sm font-semibold text-on-elevated-card">Roll / Admission ID *</span>
+                <input id="st-roll" type="text" required placeholder="NCTC-2026-109" class="w-full rounded-DEFAULT border border-subtle-border px-3 py-2 font-mono text-sm">
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-sm font-semibold text-on-elevated-card">Course Enrolled *</span>
+                <select id="st-course" class="w-full rounded-DEFAULT border border-subtle-border px-3 py-2 text-sm">
+                  <option value="HS-CIT">HS-CIT</option>
+                  <option value="HCOC">HCOC</option>
+                  <option value="TallyEssential">TallyEssential</option>
+                  <option value="TallyProfessional">TallyProfessional</option>
+                  <option value="GST using TallyPrime">GST using TallyPrime</option>
+                  <option value="SETC Exam & Typing">SETC Exam &amp; Typing</option>
+                  <option value="C & C++">C &amp; C++</option>
+                  <option value="Python">Python</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-sm font-semibold text-on-elevated-card">Batch Slot *</span>
+                <select id="st-batch" class="w-full rounded-DEFAULT border border-subtle-border px-3 py-2 text-sm">
+                  <option value="8:30 AM – 10:00 AM">8:30 AM – 10:00 AM</option>
+                  <option value="10:00 AM – 11:30 AM">10:00 AM – 11:30 AM</option>
+                  <option value="11:30 AM – 1:00 PM">11:30 AM – 1:00 PM</option>
+                  <option value="1:00 PM – 2:30 PM">1:00 PM – 2:30 PM</option>
+                  <option value="2:30 PM – 4:00 PM">2:30 PM – 4:00 PM</option>
+                  <option value="4:00 PM – 5:30 PM">4:00 PM – 5:30 PM</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-sm font-semibold text-on-elevated-card">Fee Status *</span>
+                <select id="st-fee-status" class="w-full rounded-DEFAULT border border-subtle-border px-3 py-2 text-sm">
+                  <option value="Paid">Paid</option>
+                  <option value="Partial">Partial</option>
+                  <option value="Pending">Pending</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-sm font-semibold text-on-elevated-card">Joined Date *</span>
+                <input id="st-joined" type="date" required class="w-full rounded-DEFAULT border border-subtle-border px-3 py-2 font-mono text-sm">
+              </label>
+            </div>
+
+            <div class="flex flex-col gap-2">
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-sm font-semibold text-on-elevated-card">Student Photograph (images/ Preset)</span>
+                <select id="st-photo-preset" onchange="updateStudentPhotoPreview()" class="w-full rounded-DEFAULT border border-subtle-border px-3 py-2 text-sm">
+                  <option value="images/lab_showcase.jpg">images/lab_showcase.jpg</option>
+                  <option value="images/hero_lab.jpg">images/hero_lab.jpg</option>
+                  <option value="images/thumb_hkcl.jpg">images/thumb_hkcl.jpg</option>
+                  <option value="images/thumb_tally.jpg">images/thumb_tally.jpg</option>
+                  <option value="images/thumb_setc.jpg">images/thumb_setc.jpg</option>
+                  <option value="images/thumb_coding.jpg">images/thumb_coding.jpg</option>
+                </select>
+              </label>
+
+              <label class="flex flex-col gap-1">
+                <span class="font-label text-xs font-semibold text-muted-text">Or Upload Student Photo</span>
+                <input id="st-photo-file" type="file" accept="image/*" onchange="handlePhotoUpload(event, 'student')" class="w-full text-xs text-muted-text file:mr-3 file:py-1.5 file:px-3 file:rounded-DEFAULT file:border file:border-subtle-border file:text-xs file:font-semibold file:bg-surface-subtle file:text-on-surface-subtle hover:file:bg-cobalt-tint">
+              </label>
+
+              <div class="flex items-center gap-3 p-2 rounded-DEFAULT bg-daylight-canvas border border-subtle-border">
+                <img id="st-photo-preview" src="images/lab_showcase.jpg" alt="Student photograph preview" class="w-12 h-12 object-cover rounded-full border border-subtle-border shrink-0">
+                <span id="st-photo-label" class="font-mono text-xs text-muted-text truncate">images/lab_showcase.jpg</span>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 pt-1">
+              <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-royal-cobalt text-on-royal-cobalt font-label text-sm font-semibold hover:bg-royal-cobalt-hover transition-colors">
+                <span class="material-symbols-outlined text-base" aria-hidden="true">person_add</span>
+                <span id="student-submit-text">Save Student</span>
+              </button>
+              <button id="student-cancel-edit-btn" type="button" onclick="resetStudentForm()" class="hidden px-4 py-2.5 rounded-DEFAULT border border-subtle-border bg-elevated-card text-muted-text font-label text-sm font-semibold hover:bg-surface-subtle">
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- RECENT STUDENTS TABLE (SORTABLE HEADERS + PAGINATION) -->
+        <div class="xl:col-span-8 bg-elevated-card border border-subtle-border rounded-xl p-5 sm:p-6 shadow-sm flex flex-col gap-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div>
+              <h2 class="font-headline font-bold text-lg text-on-elevated-card">Recent Students Table</h2>
+              <p class="font-body text-xs sm:text-sm text-muted-text">Add, edit, or remove students with photographs; click headers to sort.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <input id="student-table-search" type="search" oninput="resetStudentTablePageAndRender()" placeholder="Search student, roll, course..." class="rounded-DEFAULT border border-subtle-border px-3 py-1.5 text-sm w-full sm:w-56">
+              <select id="student-page-size" onchange="resetStudentTablePageAndRender()" aria-label="Students per page" class="rounded-DEFAULT border border-subtle-border px-2.5 py-1.5 text-sm font-mono">
+                <option value="5" selected>5 / page</option>
+                <option value="8">8 / page</option>
+                <option value="12">12 / page</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto border border-subtle-border rounded-lg">
+            <table class="min-w-full divide-y divide-subtle-border text-left text-sm">
+              <thead class="bg-surface-subtle text-on-surface-subtle font-label text-xs uppercase tracking-wider">
+                <tr>
+                  <th class="px-4 py-3">Photo</th>
+                  <th class="px-4 py-3">
+                    <button type="button" onclick="sortStudentsTable('name')" class="sort-header-btn">
+                      <span>Student</span>
+                      <span id="sort-student-name" class="font-mono text-[11px] text-royal-cobalt">↕</span>
+                    </button>
+                  </th>
+                  <th class="px-4 py-3">
+                    <button type="button" onclick="sortStudentsTable('roll')" class="sort-header-btn">
+                      <span>Roll No</span>
+                      <span id="sort-student-roll" class="font-mono text-[11px] text-muted-text">↕</span>
+                    </button>
+                  </th>
+                  <th class="px-4 py-3">
+                    <button type="button" onclick="sortStudentsTable('course')" class="sort-header-btn">
+                      <span>Course</span>
+                      <span id="sort-student-course" class="font-mono text-[11px] text-muted-text">↕</span>
+                    </button>
+                  </th>
+                  <th class="px-4 py-3">
+                    <button type="button" onclick="sortStudentsTable('batch')" class="sort-header-btn">
+                      <span>Batch</span>
+                      <span id="sort-student-batch" class="font-mono text-[11px] text-muted-text">↕</span>
+                    </button>
+                  </th>
+                  <th class="px-4 py-3">
+                    <button type="button" onclick="sortStudentsTable('feeStatus')" class="sort-header-btn">
+                      <span>Fee</span>
+                      <span id="sort-student-feeStatus" class="font-mono text-[11px] text-muted-text">↕</span>
+                    </button>
+                  </th>
+                  <th class="px-4 py-3">
+                    <button type="button" onclick="sortStudentsTable('joined')" class="sort-header-btn">
+                      <span>Joined</span>
+                      <span id="sort-student-joined" class="font-mono text-[11px] text-muted-text">↕</span>
+                    </button>
+                  </th>
+                  <th class="px-4 py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="recent-students-tbody" class="divide-y divide-subtle-border bg-elevated-card"></tbody>
+            </table>
+          </div>
+
+          <div id="student-table-pagination" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1 text-xs sm:text-sm text-muted-text"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2B: CLASSROOM & DAILY BATCHES MANAGER                          -->
+    <!-- ===================================================================== -->
+    <section id="view-batches" class="admin-panel hidden flex flex-col gap-6">
+      <div class="bg-elevated-card border border-subtle-border rounded-xl p-5 sm:p-6 shadow-sm flex flex-col gap-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="font-headline font-bold text-lg text-on-elevated-card">Daily Lab Batches (8:30 AM – 5:30 PM)</h2>
+            <p class="font-body text-sm text-muted-text">Manage batch availability and seat status shown on the Classroom &amp; Labs screen.</p>
+          </div>
+          <span class="self-start sm:self-auto px-3 py-1.5 rounded-full bg-cobalt-tint text-on-cobalt-tint font-mono text-xs tabular-nums">1:1 PC RATIO · 24 WORKSTATIONS</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 rounded-xl bg-daylight-canvas border border-subtle-border p-4">
+          <div class="flex items-center gap-3.5">
+            <img src="images/hero_lab.jpg" alt="NCTC Main Computer Lab Bhiwani" class="w-24 h-16 object-cover rounded-lg border border-subtle-border shrink-0">
+            <div>
+              <p class="font-title font-semibold text-sm text-on-elevated-card">Main Lab Floor</p>
+              <p class="font-mono text-xs text-muted-text">images/hero_lab.jpg</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3.5">
+            <img src="images/lab_showcase.jpg" alt="NCTC Guided Lab Mentorship" class="w-24 h-16 object-cover rounded-lg border border-subtle-border shrink-0">
+            <div>
+              <p class="font-title font-semibold text-sm text-on-elevated-card">Guided Mentorship Zone</p>
+              <p class="font-mono text-xs text-muted-text">images/lab_showcase.jpg</p>
+            </div>
+          </div>
+        </div>
+
+        <div id="batches-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 3: CAREER PATHS MANAGER                                        -->
+    <!-- ===================================================================== -->
+    <section id="view-careers" class="admin-panel hidden flex flex-col gap-6">
+      <div class="bg-elevated-card border border-subtle-border rounded-xl p-5 sm:p-6 shadow-sm flex flex-col gap-5">
+        <div>
+          <h2 class="font-headline font-bold text-lg text-on-elevated-card">Career Tracks &amp; Roadmaps</h2>
+          <p class="font-body text-sm text-muted-text">Edit recommended course tracks and descriptions published on the Career Path screen.</p>
+        </div>
+        <div id="careers-list" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 4: STUDENT REVIEWS MANAGER                                     -->
+    <!-- ===================================================================== -->
+    <section id="view-reviews" class="admin-panel hidden grid grid-cols-1 xl:grid-cols-12 gap-6 sm:gap-8 items-start">
+      <div class="xl:col-span-4 bg-elevated-card border border-subtle-border rounded-xl p-5 sm:p-6 shadow-sm">
+        <h2 class="font-headline font-bold text-lg text-on-elevated-card mb-4">Add Verified Review</h2>
+        <form id="review-form" class="flex flex-col gap-4">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-sm font-semibold text-on-elevated-card">Student Name *</span>
+            <input id="r-name" type="text" required placeholder="e.g. Pooja Ahlawat" class="w-full rounded-DEFAULT border border-subtle-border px-3.5 py-2 text-sm">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-sm font-semibold text-on-elevated-card">Course Completed *</span>
+            <input id="r-course" type="text" required placeholder="e.g. TallyPrime &amp; GST" class="w-full rounded-DEFAULT border border-subtle-border px-3.5 py-2 text-sm">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-sm font-semibold text-on-elevated-card">Google Review Quote *</span>
+            <textarea id="r-quote" rows="3" required placeholder="Student feedback..." class="w-full rounded-DEFAULT border border-subtle-border px-3.5 py-2 text-sm"></textarea>
+          </label>
+          <button type="submit" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-royal-cobalt text-on-royal-cobalt font-label text-sm font-semibold hover:bg-royal-cobalt-hover">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">add_comment</span>
+            <span>Publish Review</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="xl:col-span-8 bg-elevated-card border border-subtle-border rounded-xl p-5 sm:p-6 shadow-sm flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline font-bold text-lg text-on-elevated-card">Google Reviews Feed</h2>
+          <span class="font-mono text-xs text-amber-text font-semibold tabular-nums">4.9★ · 181 TOTAL</span>
+        </div>
+        <div id="reviews-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 5: ENQUIRIES INBOX PANEL                                       -->
+    <!-- ===================================================================== -->
+    <section id="view-enquiries" class="admin-panel hidden flex flex-col gap-6">
+      <div class="bg-elevated-card border border-subtle-border rounded-xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" onclick="setFilter('All')" data-filter="All" class="filter-pill px-4 py-1.5 rounded-full font-label text-sm font-semibold bg-royal-cobalt text-on-royal-cobalt">All</button>
+          <button type="button" onclick="setFilter('New')" data-filter="New" class="filter-pill px-4 py-1.5 rounded-full font-label text-sm font-semibold bg-surface-subtle text-on-surface-subtle">New</button>
+          <button type="button" onclick="setFilter('Contacted')" data-filter="Contacted" class="filter-pill px-4 py-1.5 rounded-full font-label text-sm font-semibold bg-surface-subtle text-on-surface-subtle">Contacted</button>
+          <button type="button" onclick="setFilter('Enrolled')" data-filter="Enrolled" class="filter-pill px-4 py-1.5 rounded-full font-label text-sm font-semibold bg-surface-subtle text-on-surface-subtle">Enrolled</button>
+        </div>
+        <div class="relative w-full md:w-80">
+          <span class="material-symbols-outlined absolute left-3 top-2.5 text-subtle-text pointer-events-none" aria-hidden="true">search</span>
+          <input id="search-input" type="search" oninput="renderEnquiries()" placeholder="Search student, phone, or course..." class="w-full rounded-DEFAULT border border-subtle-border pl-10 pr-3.5 py-2 text-sm">
+        </div>
+      </div>
+      <div id="enquiries-list" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 6: CONTACT & GLOBAL SITE INFO                                  -->
+    <!-- ===================================================================== -->
+    <section id="view-settings" class="admin-panel hidden bg-elevated-card border border-subtle-border rounded-xl p-5 sm:p-8 shadow-sm max-w-4xl">
+      <h2 class="font-headline font-bold text-lg text-on-elevated-card mb-1">Global Center &amp; Contact Settings</h2>
+      <p class="font-body text-sm text-muted-text mb-6">Changes update contact details across the portal and center records.</p>
+      <form id="settings-form" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-sm font-semibold text-on-elevated-card">Admissions Phone</span>
+          <input id="s-phone" type="text" class="w-full rounded-DEFAULT border border-subtle-border px-3.5 py-2 font-mono text-sm">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-sm font-semibold text-on-elevated-card">Enquiry Email</span>
+          <input id="s-email" type="email" class="w-full rounded-DEFAULT border border-subtle-border px-3.5 py-2 font-mono text-sm">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-sm font-semibold text-on-elevated-card">Center Hours</span>
+          <input id="s-hours" type="text" class="w-full rounded-DEFAULT border border-subtle-border px-3.5 py-2 font-mono text-sm">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-sm font-semibold text-on-elevated-card">Trained Alumni Stat</span>
+          <input id="s-alumni" type="text" class="w-full rounded-DEFAULT border border-subtle-border px-3.5 py-2 font-mono text-sm">
+        </label>
+        <label class="flex flex-col gap-1 md:col-span-2">
+          <span class="font-label text-sm font-semibold text-on-elevated-card">Campus Address</span>
+          <textarea id="s-address" rows="2" class="w-full rounded-DEFAULT border border-subtle-border px-3.5 py-2 text-sm"></textarea>
+        </label>
+        <div id="settings-toast" class="hidden md:col-span-2 p-3 rounded-DEFAULT bg-success-tint text-on-success-tint text-sm">
+          Site settings saved.
+        </div>
+        <div class="md:col-span-2">
+          <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-DEFAULT bg-royal-cobalt text-on-royal-cobalt font-label text-sm font-semibold hover:bg-royal-cobalt-hover">
+            <span class="material-symbols-outlined text-base" aria-hidden="true">save</span>
+            <span>Save Global Settings</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+  </div>
+
+  <script>
+    const THUMB_BY_CAT = {
+      'Beginner & HKCL': 'images/thumb_hkcl.jpg',
+      'Tally & Tax': 'images/thumb_tally.jpg',
+      'Govt Job / SETC': 'images/thumb_setc.jpg',
+      'Programming': 'images/thumb_coding.jpg',
+    };
+
+    const DEFAULT_COURSES = [
+      { id: 'c1', title: 'Basic Computer', category: 'Beginner & HKCL', duration: '2 mo', fee: '₹4,000', desc: 'Essential computer fundamentals, Windows, typing, email, and practical file management for beginners.', status: 'Active', thumb: 'images/thumb_hkcl.jpg', createdOrder: 1 },
+      { id: 'c2', title: 'HS-CIT', category: 'Beginner & HKCL', duration: '3 mo', fee: '₹6,000', desc: 'Haryana State Certificate in IT by HKCL covering MS Office, internet skills, and digital literacy.', status: 'Active', thumb: 'images/thumb_hkcl.jpg', createdOrder: 2 },
+      { id: 'c3', title: 'HCOC', category: 'Beginner & HKCL', duration: '3 mo', fee: '₹6,000', desc: 'Haryana Certificate in Office Computing focused on Word, Excel formulas, and PowerPoint workflows.', status: 'Active', thumb: 'images/thumb_hkcl.jpg', createdOrder: 3 },
+      { id: 'c4', title: 'HS-CIT(A)', category: 'Beginner & HKCL', duration: '6 mo', fee: '₹12,000', desc: 'Advanced IT & office automation track with spreadsheet analytics, database basics, and lab projects.', status: 'Active', thumb: 'images/thumb_hkcl.jpg', createdOrder: 4 },
+      { id: 'c5', title: 'HS-CIT(A+)', category: 'Beginner & HKCL', duration: '1 yr', fee: '₹24,000', desc: 'Comprehensive 1-year career diploma combining advanced IT, accounting tools, and coding foundations.', status: 'Active', thumb: 'images/thumb_hkcl.jpg', createdOrder: 5 },
+      { id: 'c6', title: 'TallyEssential', category: 'Tally & Tax', duration: '3 mo', fee: '₹6,500', desc: 'Official Tally Education certification covering company creation, vouchers, inventory, and billing.', status: 'Active', thumb: 'images/thumb_tally.jpg', createdOrder: 6 },
+      { id: 'c7', title: 'TallyProfessional', category: 'Tally & Tax', duration: '6 mo', fee: '₹11,500', desc: 'Complete business accounting, payroll, banking reconciliation, and statutory compliance in TallyPrime.', status: 'Active', thumb: 'images/thumb_tally.jpg', createdOrder: 7 },
+      { id: 'c8', title: 'GST using TallyPrime', category: 'Tally & Tax', duration: '2 mo', fee: '₹5,500', desc: 'Hands-on GST return filing, e-way bills, e-invoicing, and GSTR-1/3B reconciliation on live cases.', status: 'Active', thumb: 'images/thumb_tally.jpg', createdOrder: 8 },
+      { id: 'c9', title: 'TDS using Tally', category: 'Tally & Tax', duration: '1.5 mo', fee: '₹4,500', desc: 'Practical TDS deduction, challan payments, and quarterly return preparation using TallyPrime.', status: 'Active', thumb: 'images/thumb_tally.jpg', createdOrder: 9 },
+      { id: 'c10', title: 'SETC Exam & Typing', category: 'Govt Job / SETC', duration: '3 mo', fee: '₹5,000', desc: 'Haryana Govt SETC Part-I exemption guidance and Part-II English/Hindi speed typing lab drills.', status: 'Active', thumb: 'images/thumb_setc.jpg', createdOrder: 10 },
+      { id: 'c11', title: 'C & C++', category: 'Programming', duration: '3 mo', fee: '₹6,500', desc: 'Structured programming logic, pointers, arrays, and object-oriented C++ for college and tech careers.', status: 'Active', thumb: 'images/thumb_coding.jpg', createdOrder: 11 },
+      { id: 'c12', title: 'Python', category: 'Programming', duration: '3 mo', fee: '₹7,500', desc: 'Modern Python syntax, data structures, file handling, and real-world automation mini-projects.', status: 'Active', thumb: 'images/thumb_coding.jpg', createdOrder: 12 },
+    ];
+
+    const DEFAULT_STUDENTS = [
+      { id: 's1', name: 'Aman Sangwan', phone: '+91 98124 44210', roll: 'NCTC-2026-101', course: 'HS-CIT', batch: '8:30 AM – 10:00 AM', feeStatus: 'Paid', joined: '2026-12-09', photo: 'images/lab_showcase.jpg', photoLabel: 'images/lab_showcase.jpg' },
+      { id: 's2', name: 'Ritu Verma', phone: '+91 94162 88301', roll: 'NCTC-2026-102', course: 'GST using TallyPrime', batch: '10:00 AM – 11:30 AM', feeStatus: 'Paid', joined: '2026-12-08', photo: 'images/hero_lab.jpg', photoLabel: 'images/hero_lab.jpg' },
+      { id: 's3', name: 'Karan Chauhan', phone: '+91 99911 50422', roll: 'NCTC-2026-103', course: 'Python', batch: '4:00 PM – 5:30 PM', feeStatus: 'Partial', joined: '2026-12-06', photo: 'images/thumb_coding.jpg', photoLabel: 'images/thumb_coding.jpg' },
+      { id: 's4', name: 'Yogita Kaushik', phone: '+91 98129 31004', roll: 'NCTC-2026-104', course: 'TallyProfessional', batch: '11:30 AM – 1:00 PM', feeStatus: 'Paid', joined: '2026-12-04', photo: 'images/thumb_tally.jpg', photoLabel: 'images/thumb_tally.jpg' },
+      { id: 's5', name: 'Priya Tanwar', phone: '+91 97281 66419', roll: 'NCTC-2026-105', course: 'SETC Exam & Typing', batch: '2:30 PM – 4:00 PM', feeStatus: 'Pending', joined: '2026-12-02', photo: 'images/thumb_setc.jpg', photoLabel: 'images/thumb_setc.jpg' },
+      { id: 's6', name: 'Mohit Kaushik', phone: '+91 94660 71288', roll: 'NCTC-2026-106', course: 'HCOC', batch: '8:30 AM – 10:00 AM', feeStatus: 'Paid', joined: '2026-11-29', photo: 'images/thumb_hkcl.jpg', photoLabel: 'images/thumb_hkcl.jpg' },
+    ];
+
+    const DEFAULT_BATCHES = [
+      { id: 'b1', name: 'Batch 1 · Morning', time: '8:30 AM – 10:00 AM', seats: '18/24', status: 'Open' },
+      { id: 'b2', name: 'Batch 2 · Mid-Morning', time: '10:00 AM – 11:30 AM', seats: '20/24', status: 'Open' },
+      { id: 'b3', name: 'Batch 3 · Noon', time: '11:30 AM – 1:00 PM', seats: '14/24', status: 'Open' },
+      { id: 'b4', name: 'Batch 4 · Afternoon', time: '1:00 PM – 2:30 PM', seats: '12/24', status: 'Open' },
+      { id: 'b5', name: 'Batch 5 · Late Afternoon', time: '2:30 PM – 4:00 PM', seats: '19/24', status: 'Open' },
+      { id: 'b6', name: 'Batch 6 · Evening', time: '4:00 PM – 5:30 PM', seats: '22/24', status: 'Fast Filling' },
+    ];
+
+    const DEFAULT_CAREERS = [
+      { id: 'cr1', tag: 'Track 01 · Govt Jobs & SETC', title: 'Haryana Govt & SETC Part-I Exemption', courses: 'HS-CIT (3 mo) + SETC Typing', desc: 'Complete HS-CIT (HKCL) for SETC Part-I exemption alongside English & Hindi speed typing.' },
+      { id: 'cr2', tag: 'Track 02 · Accounting & Tax', title: 'TallyPrime, GST & TDS Specialist', courses: 'TallyProfessional (6 mo) + GST', desc: 'Official Tally Education certification covering live GST filing, e-invoicing, and TDS compliance.' },
+      { id: 'cr3', tag: 'Track 03 · Office & IT Diploma', title: 'HKCL Office Automation & MIS', courses: 'HS-CIT(A) / HS-CIT(A+)', desc: 'Master Excel formulas, pivot tables, Word documentation, and PowerPoint reporting.' },
+      { id: 'cr4', tag: 'Track 04 · Software & Coding', title: 'C, C++ & Python Developer Foundation', courses: 'C & C++ (3 mo) + Python (3 mo)', desc: 'Build strong algorithmic logic, OOP mastery, and Python automation projects.' },
+    ];
+
+    const DEFAULT_REVIEWS = [
+      { id: 'r1', name: 'Yogita Kaushik', course: 'TallyPrime & GST', quote: 'Best computer institute in Bhiwani. Teachers explain every Tally voucher and GST entry patiently on individual computers.', visible: true },
+      { id: 'r2', name: 'Mohit Kaushik', course: 'HS-CIT (HKCL)', quote: 'Completed my HS-CIT certification with 1:1 lab practice. Very supportive staff and flexible batch timings near Old Bus Stand.', visible: true },
+      { id: 'r3', name: 'Priya Tanwar', course: 'SETC & Typing', quote: 'Clear guidance for SETC Part-I exemption and daily typing speed practice helped me clear my exam confidently.', visible: true },
+      { id: 'r4', name: 'Sahil Verma', course: 'C & C++ / Python', quote: 'Practical coding sessions instead of just theory notes. My college programming concepts became crystal clear at NCTC.', visible: true },
+    ];
+
+    const DEFAULT_ENQUIRIES = [
+      { id: 'e1', name: 'Aman Sangwan', phone: '+91 98124 44210', email: 'aman.sangwan@gmail.com', course: 'HS-CIT', batch: '8:30 AM – 10:00 AM', message: 'Need HS-CIT for Haryana Clerk SETC Part-I exemption.', status: 'New', notes: 'Call back before 11 AM.', date: '2026-12-09' },
+      { id: 'e2', name: 'Ritu Verma', phone: '+91 94162 88301', email: 'ritu.verma21@gmail.com', course: 'GST using TallyPrime', batch: '10:00 AM – 11:30 AM', message: 'Looking for practical GST return filing classes.', status: 'Contacted', notes: 'Scheduled demo session for tomorrow 10 AM.', date: '2026-12-08' },
+      { id: 'e3', name: 'Karan Chauhan', phone: '+91 99911 50422', email: 'karan.chauhan@gmail.com', course: 'Python', batch: '4:00 PM – 5:30 PM', message: 'B.Sc CS student, want evening batch for Python.', status: 'Enrolled', notes: 'Fee receipt #412 issued. Assigned Lab PC-09.', date: '2026-12-06' },
+    ];
+
+    const DEFAULT_SETTINGS = {
+      phone: '+91 99929 99588',
+      email: 'tally.bhiwani9@gmail.com',
+      hours: 'Mon–Sat · 8:00 AM – 7:00 PM',
+      alumni: '30,000+ Trained',
+      address: 'Near Old Bus Stand, opp. Civil Line Police Station, behind Ashoka Medical Hall, Adarsh Nagar, Bhiwani, Haryana 127021',
+    };
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeImagePath(src, fallback) {
+      if (!src) return fallback;
+      if (src.startsWith('data:image/')) return src;
+      const cleaned = src.replace(/^(\.\.\/)+/, '');
+      if (cleaned.startsWith('images/')) return cleaned;
+      return fallback;
+    }
+
+    function parseFeeNumber(feeStr) {
+      const num = parseFloat(String(feeStr || '').replace(/[^0-9.]/g, ''));
+      return Number.isNaN(num) ? 0 : num;
+    }
+
+    function safeLoad(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function safeSave(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch {
+        // Ignore storage quota issues
+      }
+    }
+
+    let courses = safeLoad('nctc_courses_v1', DEFAULT_COURSES).map((c, idx) => ({
+      ...c,
+      thumb: normalizeImagePath(c.thumb, THUMB_BY_CAT[c.category] || 'images/thumb_hkcl.jpg'),
+      createdOrder: c.createdOrder || idx + 1,
+    }));
+
+    let students = safeLoad('nctc_students_v1', DEFAULT_STUDENTS).map((s) => ({
+      ...s,
+      photo: normalizeImagePath(s.photo, 'images/lab_showcase.jpg'),
+      photoLabel: s.photoLabel || 'images/lab_showcase.jpg',
+    }));
+
+    let batches = safeLoad('nctc_batches_v1', DEFAULT_BATCHES);
+    let careers = safeLoad('nctc_careers_v1', DEFAULT_CAREERS);
+    let reviews = safeLoad('nctc_reviews_v1', DEFAULT_REVIEWS);
+    let enquiries = safeLoad('nctc_enquiries_v1', DEFAULT_ENQUIRIES);
+    let settings = safeLoad('nctc_settings_v1', DEFAULT_SETTINGS);
+
+    let currentFilter = 'All';
+    let uploadedCoursePhoto = null;
+    let uploadedStudentPhoto = null;
+
+    // Sorting & Pagination State for Courses Table
+    let courseSort = { field: 'createdOrder', dir: 'desc' };
+    let coursePage = 1;
+
+    // Sorting & Pagination State for Students Table
+    let studentSort = { field: 'joined', dir: 'desc' };
+    let studentPage = 1;
+
+    // Sidebar Collapse & Mobile Drawer
+    let sidebarCollapsed = safeLoad('nctc_sidebar_collapsed', false);
+
+    function applySidebarState() {
+      const sidebar = document.getElementById('admin-sidebar');
+      const mainShell = document.getElementById('admin-main-shell');
+      const icon = document.getElementById('sidebar-collapse-icon');
+      if (sidebarCollapsed) {
+        sidebar.classList.add('is-collapsed');
+        mainShell.classList.add('is-sidebar-collapsed');
+        if (icon) icon.textContent = 'left_panel_open';
+      } else {
+        sidebar.classList.remove('is-collapsed');
+        mainShell.classList.remove('is-sidebar-collapsed');
+        if (icon) icon.textContent = 'left_panel_close';
+      }
+    }
+
+    function toggleSidebarCollapse() {
+      sidebarCollapsed = !sidebarCollapsed;
+      safeSave('nctc_sidebar_collapsed', sidebarCollapsed);
+      applySidebarState();
+    }
+
+    function toggleMobileSidebar(open) {
+      const sidebar = document.getElementById('admin-sidebar');
+      const backdrop = document.getElementById('mobile-sidebar-backdrop');
+      if (open) {
+        sidebar.classList.add('is-mobile-open');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.remove('is-mobile-open');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    const VIEW_META = {
+      courses: { title: 'Courses Catalog', screen: 'Courses & Sortable Recent Courses Table' },
+      students: { title: 'Students Registry', screen: 'Students Management & Sortable Table' },
+      batches: { title: 'Classroom & Daily Batches', screen: 'Classroom & Labs Screen' },
+      careers: { title: 'Career Paths & Roadmaps', screen: 'Career Path Screen' },
+      reviews: { title: 'Student Reviews', screen: 'Reviews Screen & Marquee' },
+      enquiries: { title: 'Enquiries Inbox', screen: 'Contact & Public Enquiry Form' },
+      settings: { title: 'Contact & Site Info', screen: 'Global Center Configuration' },
+    };
+
+    function switchView(view) {
+      document.querySelectorAll('.admin-panel').forEach((p) => p.classList.add('hidden'));
+      document.getElementById('view-' + view).classList.remove('hidden');
+      document.querySelectorAll('.admin-nav-btn').forEach((b) => {
+        b.classList.remove('bg-royal-cobalt', 'text-on-royal-cobalt');
+        b.classList.add('text-on-slate-navy-soft', 'hover:bg-slate-navy-soft');
+      });
+      const activeBtn = document.getElementById('nav-' + view);
+      activeBtn.classList.add('bg-royal-cobalt', 'text-on-royal-cobalt');
+      activeBtn.classList.remove('text-on-slate-navy-soft', 'hover:bg-slate-navy-soft');
+      document.getElementById('page-title').textContent = VIEW_META[view].title;
+      document.getElementById('breadcrumb-screen').textContent = VIEW_META[view].screen;
+      toggleMobileSidebar(false);
+    }
+
+    function updateKPIs() {
+      document.getElementById('kpi-active-courses').textContent = String(courses.filter((c) => c.status === 'Active').length);
+      document.getElementById('kpi-enrolled-students').textContent = String(students.length);
+      document.getElementById('sidebar-student-count').textContent = String(students.length);
+      const newCount = enquiries.filter((e) => e.status === 'New').length;
+      document.getElementById('kpi-new-leads').textContent = String(newCount);
+      document.getElementById('sidebar-new-count').textContent = String(newCount);
+      document.getElementById('kpi-reviews').textContent = String(reviews.filter((r) => r.visible !== false).length);
+    }
+
+    // Photo Upload & Preview Helpers
+    function handlePhotoUpload(event, targetType) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || '');
+        if (targetType === 'course') {
+          uploadedCoursePhoto = dataUrl;
+          document.getElementById('f-photo-preview').src = dataUrl;
+          document.getElementById('f-photo-label').textContent = file.name;
+        } else if (targetType === 'student') {
+          uploadedStudentPhoto = dataUrl;
+          document.getElementById('st-photo-preview').src = dataUrl;
+          document.getElementById('st-photo-label').textContent = file.name;
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleCourseCategoryChange() {
+      if (uploadedCoursePhoto) return;
+      const cat = document.getElementById('f-category').value;
+      const preset = THUMB_BY_CAT[cat] || 'images/thumb_hkcl.jpg';
+      document.getElementById('f-thumb').value = preset;
+      updateCoursePhotoPreview();
+    }
+
+    function updateCoursePhotoPreview() {
+      if (uploadedCoursePhoto) return;
+      const preset = document.getElementById('f-thumb').value;
+      document.getElementById('f-photo-preview').src = preset;
+      document.getElementById('f-photo-label').textContent = preset;
+    }
+
+    function updateStudentPhotoPreview() {
+      if (uploadedStudentPhoto) return;
+      const preset = document.getElementById('st-photo-preset').value;
+      document.getElementById('st-photo-preview').src = preset;
+      document.getElementById('st-photo-label').textContent = preset;
+    }
+
+    // 1. COURSES CARDS + SORTABLE & PAGINATED TABLE
+    function renderCourses() {
+      document.getElementById('admin-course-count').textContent = String(courses.length);
+      document.getElementById('courses-list').innerHTML = courses
+        .map((c) => {
+          const thumb = normalizeImagePath(c.thumb, THUMB_BY_CAT[c.category] || 'images/thumb_hkcl.jpg');
+          return `
+            <article class="border border-subtle-border rounded-lg overflow-hidden flex flex-col justify-between bg-daylight-canvas">
+              <div>
+                <img src="${escapeHtml(thumb)}" alt="${escapeHtml(c.title)}" class="w-full h-28 object-cover border-b border-subtle-border">
+                <div class="p-4 flex flex-col gap-1.5">
+                  <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span class="px-2.5 py-0.5 rounded-full bg-cobalt-tint text-on-cobalt-tint font-label text-xs font-semibold">${escapeHtml(c.category)}</span>
+                    <span class="px-2.5 py-0.5 rounded-full font-label text-xs font-semibold ${c.status === 'Active' ? 'bg-success-tint text-on-success-tint' : 'bg-surface-subtle text-muted-text'}">${escapeHtml(c.status)}</span>
+                  </div>
+                  <h3 class="font-title font-bold text-base text-on-elevated-card">${escapeHtml(c.title)}</h3>
+                  <p class="font-mono text-xs font-semibold text-royal-cobalt tabular-nums">${escapeHtml(c.duration)} · ${escapeHtml(c.fee)}</p>
+                  <p class="font-body text-xs text-muted-text line-clamp-2">${escapeHtml(c.desc)}</p>
+                </div>
+              </div>
+              <div class="px-4 pb-3.5 flex items-center gap-2 pt-2 border-t border-subtle-border">
+                <button type="button" onclick="editCourse('${escapeHtml(c.id)}')" class="flex-1 px-3 py-1.5 rounded-DEFAULT bg-elevated-card border border-subtle-border font-label text-xs font-semibold text-on-elevated-card hover:bg-surface-subtle">Edit</button>
+                <button type="button" onclick="deleteCourse('${escapeHtml(c.id)}')" class="px-3 py-1.5 rounded-DEFAULT bg-error-tint text-on-error-tint font-label text-xs font-semibold hover:opacity-85">Delete</button>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      renderRecentCoursesTable();
+      updateKPIs();
+    }
+
+    function sortCoursesTable(field) {
+      if (courseSort.field === field) {
+        courseSort.dir = courseSort.dir === 'asc' ? 'desc' : 'asc';
+      } else {
+        courseSort.field = field;
+        courseSort.dir = 'asc';
+      }
+      coursePage = 1;
+      renderRecentCoursesTable();
+    }
+
+    function resetCourseTablePageAndRender() {
+      coursePage = 1;
+      renderRecentCoursesTable();
+    }
+
+    function renderRecentCoursesTable() {
+      const q = (document.getElementById('course-table-search')?.value || '').trim().toLowerCase();
+      const pageSize = parseInt(document.getElementById('course-page-size')?.value || '8', 10);
+
+      const enriched = courses
+        .map((c) => ({
+          ...c,
+          feeNum: parseFeeNumber(c.fee),
+          thumb: normalizeImagePath(c.thumb, THUMB_BY_CAT[c.category] || 'images/thumb_hkcl.jpg'),
+        }))
+        .filter((c) => {
+          if (!q) return true;
+          return (
+            c.title.toLowerCase().includes(q) ||
+            c.category.toLowerCase().includes(q) ||
+            c.duration.toLowerCase().includes(q) ||
+            c.fee.toLowerCase().includes(q) ||
+            c.status.toLowerCase().includes(q)
+          );
+        });
+
+      enriched.sort((a, b) => {
+        const av = a[courseSort.field];
+        const bv = b[courseSort.field];
+        let cmp = 0;
+        if (typeof av === 'number' && typeof bv === 'number') {
+          cmp = av - bv;
+        } else {
+          cmp = String(av || '').localeCompare(String(bv || ''), undefined, { numeric: true });
+        }
+        return courseSort.dir === 'asc' ? cmp : -cmp;
+      });
+
+      ['title', 'category', 'duration', 'feeNum', 'status'].forEach((col) => {
+        const ind = document.getElementById('sort-course-' + col);
+        if (!ind) return;
+        if (courseSort.field === col) {
+          ind.textContent = courseSort.dir === 'asc' ? '▲' : '▼';
+          ind.className = 'font-mono text-[11px] text-royal-cobalt';
+        } else {
+          ind.textContent = '↕';
+          ind.className = 'font-mono text-[11px] text-muted-text';
+        }
+      });
+
+      const totalItems = enriched.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+      if (coursePage > totalPages) coursePage = totalPages;
+      const startIdx = (coursePage - 1) * pageSize;
+      const pageRows = enriched.slice(startIdx, startIdx + pageSize);
+
+      const tbody = document.getElementById('recent-courses-tbody');
+      if (pageRows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-8 text-center text-muted-text">No courses found.</td></tr>`;
+      } else {
+        tbody.innerHTML = pageRows
+          .map(
+            (c) => `
+              <tr class="hover:bg-daylight-canvas transition-colors">
+                <td class="px-4 py-2.5">
+                  <img src="${escapeHtml(c.thumb)}" alt="${escapeHtml(c.title)}" class="w-12 h-9 object-cover rounded border border-subtle-border">
+                </td>
+                <td class="px-4 py-2.5 font-semibold text-on-elevated-card">${escapeHtml(c.title)}</td>
+                <td class="px-4 py-2.5"><span class="px-2.5 py-0.5 rounded-full bg-cobalt-tint text-on-cobalt-tint text-xs font-semibold">${escapeHtml(c.category)}</span></td>
+                <td class="px-4 py-2.5 font-mono text-xs tabular-nums">${escapeHtml(c.duration)}</td>
+                <td class="px-4 py-2.5 font-mono text-xs font-semibold text-royal-cobalt tabular-nums">${escapeHtml(c.fee)}</td>
+                <td class="px-4 py-2.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${c.status === 'Active' ? 'bg-success-tint text-on-success-tint' : 'bg-surface-subtle text-muted-text'}">${escapeHtml(c.status)}</span>
+                </td>
+                <td class="px-4 py-2.5 text-right whitespace-nowrap">
+                  <button type="button" onclick="editCourse('${escapeHtml(c.id)}')" class="px-2.5 py-1 rounded border border-subtle-border text-xs font-semibold hover:bg-surface-subtle mr-1">Edit</button>
+                  <button type="button" onclick="deleteCourse('${escapeHtml(c.id)}')" class="px-2.5 py-1 rounded bg-error-tint text-on-error-tint text-xs font-semibold hover:opacity-85">Remove</button>
+                </td>
+              </tr>
+            `
+          )
+          .join('');
+      }
+
+      const pagEl = document.getElementById('course-table-pagination');
+      const showingStart = totalItems === 0 ? 0 : startIdx + 1;
+      const showingEnd = Math.min(totalItems, startIdx + pageSize);
+      pagEl.innerHTML = `
+        <span class="font-mono text-xs tabular-nums">Showing ${showingStart}–${showingEnd} of ${totalItems} courses · Page ${coursePage} of ${totalPages}</span>
+        <div class="flex items-center gap-1.5">
+          <button type="button" ${coursePage <= 1 ? 'disabled' : ''} onclick="coursePage--; renderRecentCoursesTable();" class="px-3 py-1 rounded border border-subtle-border text-xs font-semibold disabled:opacity-40 hover:bg-surface-subtle">Prev</button>
+          <button type="button" ${coursePage >= totalPages ? 'disabled' : ''} onclick="coursePage++; renderRecentCoursesTable();" class="px-3 py-1 rounded border border-subtle-border text-xs font-semibold disabled:opacity-40 hover:bg-surface-subtle">Next</button>
+        </div>
+      `;
+    }
+
+    document.getElementById('course-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const editId = document.getElementById('edit-id').value;
+      const existing = courses.find((x) => x.id === editId);
+      const selectedThumb = uploadedCoursePhoto || document.getElementById('f-thumb').value;
+      const item = {
+        id: editId || 'c' + Date.now(),
+        title: document.getElementById('f-title').value.trim(),
+        category: document.getElementById('f-category').value,
+        status: document.getElementById('f-status').value,
+        duration: document.getElementById('f-duration').value.trim(),
+        fee: document.getElementById('f-fee').value.trim(),
+        thumb: selectedThumb,
+        desc: document.getElementById('f-desc').value.trim(),
+        createdOrder: existing ? existing.createdOrder : courses.length + 1,
+      };
+      courses = editId ? courses.map((c) => (c.id === editId ? item : c)) : [item, ...courses];
+      safeSave('nctc_courses_v1', courses);
+      resetCourseForm();
+      renderCourses();
+    });
+
+    function editCourse(id) {
+      const c = courses.find((x) => x.id === id);
+      if (!c) return;
+      switchView('courses');
+      uploadedCoursePhoto = null;
+      document.getElementById('edit-id').value = c.id;
+      document.getElementById('f-title').value = c.title;
+      document.getElementById('f-category').value = c.category;
+      document.getElementById('f-status').value = c.status;
+      document.getElementById('f-duration').value = c.duration;
+      document.getElementById('f-fee').value = c.fee;
+      document.getElementById('f-desc').value = c.desc;
+
+      const thumbVal = normalizeImagePath(c.thumb, THUMB_BY_CAT[c.category] || 'images/thumb_hkcl.jpg');
+      if (thumbVal.startsWith('data:image/')) {
+        uploadedCoursePhoto = thumbVal;
+        document.getElementById('f-photo-preview').src = thumbVal;
+        document.getElementById('f-photo-label').textContent = 'Uploaded photo';
+      } else {
+        document.getElementById('f-thumb').value = thumbVal;
+        updateCoursePhotoPreview();
+      }
+
+      document.getElementById('form-heading').textContent = 'Edit Course';
+      document.getElementById('form-submit-text').textContent = 'Update Course';
+      document.getElementById('cancel-edit-btn').classList.remove('hidden');
+      document.getElementById('f-title').focus();
+    }
+
+    function resetCourseForm() {
+      document.getElementById('course-form').reset();
+      document.getElementById('edit-id').value = '';
+      uploadedCoursePhoto = null;
+      document.getElementById('f-thumb').value = 'images/thumb_hkcl.jpg';
+      updateCoursePhotoPreview();
+      document.getElementById('form-heading').textContent = 'Add New Course';
+      document.getElementById('form-submit-text').textContent = 'Save Course';
+      document.getElementById('cancel-edit-btn').classList.add('hidden');
+    }
+
+    function deleteCourse(id) {
+      courses = courses.filter((c) => c.id !== id);
+      safeSave('nctc_courses_v1', courses);
+      renderCourses();
+    }
+
+    // 2. STUDENTS REGISTRY (ADD / EDIT / REMOVE + PHOTO + SORTABLE & PAGINATED TABLE)
+    function sortStudentsTable(field) {
+      if (studentSort.field === field) {
+        studentSort.dir = studentSort.dir === 'asc' ? 'desc' : 'asc';
+      } else {
+        studentSort.field = field;
+        studentSort.dir = 'asc';
+      }
+      studentPage = 1;
+      renderRecentStudentsTable();
+    }
+
+    function resetStudentTablePageAndRender() {
+      studentPage = 1;
+      renderRecentStudentsTable();
+    }
+
+    function renderRecentStudentsTable() {
+      const q = (document.getElementById('student-table-search')?.value || '').trim().toLowerCase();
+      const pageSize = parseInt(document.getElementById('student-page-size')?.value || '5', 10);
+
+      const filtered = students.filter((s) => {
+        if (!q) return true;
+        return (
+          s.name.toLowerCase().includes(q) ||
+          s.roll.toLowerCase().includes(q) ||
+          s.phone.toLowerCase().includes(q) ||
+          s.course.toLowerCase().includes(q) ||
+          s.batch.toLowerCase().includes(q) ||
+          s.feeStatus.toLowerCase().includes(q)
+        );
+      });
+
+      filtered.sort((a, b) => {
+        const av = a[studentSort.field];
+        const bv = b[studentSort.field];
+        const cmp = String(av || '').localeCompare(String(bv || ''), undefined, { numeric: true });
+        return studentSort.dir === 'asc' ? cmp : -cmp;
+      });
+
+      ['name', 'roll', 'course', 'batch', 'feeStatus', 'joined'].forEach((col) => {
+        const ind = document.getElementById('sort-student-' + col);
+        if (!ind) return;
+        if (studentSort.field === col) {
+          ind.textContent = studentSort.dir === 'asc' ? '▲' : '▼';
+          ind.className = 'font-mono text-[11px] text-royal-cobalt';
+        } else {
+          ind.textContent = '↕';
+          ind.className = 'font-mono text-[11px] text-muted-text';
+        }
+      });
+
+      const totalItems = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+      if (studentPage > totalPages) studentPage = totalPages;
+      const startIdx = (studentPage - 1) * pageSize;
+      const pageRows = filtered.slice(startIdx, startIdx + pageSize);
+
+      const tbody = document.getElementById('recent-students-tbody');
+      if (pageRows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="px-4 py-8 text-center text-muted-text">No students found.</td></tr>`;
+      } else {
+        tbody.innerHTML = pageRows
+          .map((s) => {
+            const photoSrc = normalizeImagePath(s.photo, 'images/lab_showcase.jpg');
+            const badgeCls =
+              s.feeStatus === 'Paid'
+                ? 'bg-success-tint text-on-success-tint'
+                : s.feeStatus === 'Partial'
+                ? 'bg-amber-tint text-on-amber-tint'
+                : 'bg-error-tint text-on-error-tint';
+            return `
+              <tr class="hover:bg-daylight-canvas transition-colors">
+                <td class="px-4 py-2.5">
+                  <img src="${escapeHtml(photoSrc)}" alt="${escapeHtml(s.name)}" class="w-10 h-10 object-cover rounded-full border border-subtle-border">
+                </td>
+                <td class="px-4 py-2.5">
+                  <div class="font-semibold text-on-elevated-card">${escapeHtml(s.name)}</div>
+                  <div class="font-mono text-xs text-muted-text tabular-nums">${escapeHtml(s.phone)}</div>
+                </td>
+                <td class="px-4 py-2.5 font-mono text-xs tabular-nums">${escapeHtml(s.roll)}</td>
+                <td class="px-4 py-2.5 text-xs font-semibold text-royal-cobalt">${escapeHtml(s.course)}</td>
+                <td class="px-4 py-2.5 font-mono text-xs tabular-nums">${escapeHtml(s.batch)}</td>
+                <td class="px-4 py-2.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${badgeCls}">${escapeHtml(s.feeStatus)}</span>
+                </td>
+                <td class="px-4 py-2.5 font-mono text-xs text-muted-text tabular-nums">${escapeHtml(s.joined)}</td>
+                <td class="px-4 py-2.5 text-right whitespace-nowrap">
+                  <button type="button" onclick="editStudent('${escapeHtml(s.id)}')" class="px-2.5 py-1 rounded border border-subtle-border text-xs font-semibold hover:bg-surface-subtle mr-1">Edit</button>
+                  <button type="button" onclick="deleteStudent('${escapeHtml(s.id)}')" class="px-2.5 py-1 rounded bg-error-tint text-on-error-tint text-xs font-semibold hover:opacity-85">Remove</button>
+                </td>
+              </tr>
+            `;
+          })
+          .join('');
+      }
+
+      const pagEl = document.getElementById('student-table-pagination');
+      const showingStart = totalItems === 0 ? 0 : startIdx + 1;
+      const showingEnd = Math.min(totalItems, startIdx + pageSize);
+      pagEl.innerHTML = `
+        <span class="font-mono text-xs tabular-nums">Showing ${showingStart}–${showingEnd} of ${totalItems} students · Page ${studentPage} of ${totalPages}</span>
+        <div class="flex items-center gap-1.5">
+          <button type="button" ${studentPage <= 1 ? 'disabled' : ''} onclick="studentPage--; renderRecentStudentsTable();" class="px-3 py-1 rounded border border-subtle-border text-xs font-semibold disabled:opacity-40 hover:bg-surface-subtle">Prev</button>
+          <button type="button" ${studentPage >= totalPages ? 'disabled' : ''} onclick="studentPage++; renderRecentStudentsTable();" class="px-3 py-1 rounded border border-subtle-border text-xs font-semibold disabled:opacity-40 hover:bg-surface-subtle">Next</button>
+        </div>
+      `;
+
+      updateKPIs();
+    }
+
+    document.getElementById('student-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const editId = document.getElementById('student-edit-id').value;
+      const chosenPhoto = uploadedStudentPhoto || document.getElementById('st-photo-preset').value;
+      const item = {
+        id: editId || 's' + Date.now(),
+        name: document.getElementById('st-name').value.trim(),
+        phone: document.getElementById('st-phone').value.trim(),
+        roll: document.getElementById('st-roll').value.trim(),
+        course: document.getElementById('st-course').value,
+        batch: document.getElementById('st-batch').value,
+        feeStatus: document.getElementById('st-fee-status').value,
+        joined: document.getElementById('st-joined').value || '2026-12-11',
+        photo: chosenPhoto,
+        photoLabel: document.getElementById('st-photo-label').textContent,
+      };
+      if (!item.name || !item.phone || !item.roll) return;
+
+      students = editId ? students.map((s) => (s.id === editId ? item : s)) : [item, ...students];
+      safeSave('nctc_students_v1', students);
+      resetStudentForm();
+      renderRecentStudentsTable();
+    });
+
+    function editStudent(id) {
+      const s = students.find((x) => x.id === id);
+      if (!s) return;
+      switchView('students');
+      uploadedStudentPhoto = null;
+      document.getElementById('student-edit-id').value = s.id;
+      document.getElementById('st-name').value = s.name;
+      document.getElementById('st-phone').value = s.phone;
+      document.getElementById('st-roll').value = s.roll;
+      document.getElementById('st-course').value = s.course;
+      document.getElementById('st-batch').value = s.batch;
+      document.getElementById('st-fee-status').value = s.feeStatus;
+      document.getElementById('st-joined').value = s.joined;
+
+      const photoVal = normalizeImagePath(s.photo, 'images/lab_showcase.jpg');
+      if (photoVal.startsWith('data:image/')) {
+        uploadedStudentPhoto = photoVal;
+        document.getElementById('st-photo-preview').src = photoVal;
+        document.getElementById('st-photo-label').textContent = s.photoLabel || 'Uploaded student photo';
+      } else {
+        document.getElementById('st-photo-preset').value = photoVal;
+        updateStudentPhotoPreview();
+      }
+
+      document.getElementById('student-form-heading').textContent = 'Edit Student';
+      document.getElementById('student-submit-text').textContent = 'Update Student';
+      document.getElementById('student-cancel-edit-btn').classList.remove('hidden');
+      document.getElementById('st-name').focus();
+    }
+
+    function resetStudentForm() {
+      document.getElementById('student-form').reset();
+      document.getElementById('student-edit-id').value = '';
+      document.getElementById('st-joined').value = '2026-12-11';
+      uploadedStudentPhoto = null;
+      document.getElementById('st-photo-preset').value = 'images/lab_showcase.jpg';
+      updateStudentPhotoPreview();
+      document.getElementById('student-form-heading').textContent = 'Add New Student';
+      document.getElementById('student-submit-text').textContent = 'Save Student';
+      document.getElementById('student-cancel-edit-btn').classList.add('hidden');
+    }
+
+    function deleteStudent(id) {
+      students = students.filter((s) => s.id !== id);
+      safeSave('nctc_students_v1', students);
+      renderRecentStudentsTable();
+    }
+
+    // 3. BATCHES
+    function renderBatches() {
+      document.getElementById('batches-list').innerHTML = batches
+        .map(
+          (b) => `
+            <div class="border border-subtle-border rounded-lg p-4 bg-daylight-canvas flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-title font-bold text-base text-on-elevated-card">${escapeHtml(b.name)}</h3>
+                  <p class="font-mono text-xs font-semibold text-royal-cobalt tabular-nums">${escapeHtml(b.time)}</p>
+                </div>
+                <select onchange="updateBatchStatus('${escapeHtml(b.id)}', this.value)" class="rounded-full border border-subtle-border px-2.5 py-1 text-xs font-semibold ${b.status === 'Open' ? 'bg-success-tint text-on-success-tint' : b.status === 'Fast Filling' ? 'bg-amber-tint text-on-amber-tint' : 'bg-error-tint text-on-error-tint'}">
+                  <option value="Open" ${b.status === 'Open' ? 'selected' : ''}>Open</option>
+                  <option value="Fast Filling" ${b.status === 'Fast Filling' ? 'selected' : ''}>Fast Filling</option>
+                  <option value="Full" ${b.status === 'Full' ? 'selected' : ''}>Full</option>
+                </select>
+              </div>
+              <div class="flex items-center justify-between text-xs text-muted-text pt-2 border-t border-subtle-border">
+                <span>Occupied Workstations</span>
+                <span class="font-mono font-semibold text-on-elevated-card tabular-nums">${escapeHtml(b.seats)}</span>
+              </div>
+            </div>
+          `
+        )
+        .join('');
+    }
+
+    function updateBatchStatus(id, status) {
+      batches = batches.map((b) => (b.id === id ? { ...b, status } : b));
+      safeSave('nctc_batches_v1', batches);
+      renderBatches();
+    }
+
+    // 4. CAREERS
+    function renderCareers() {
+      document.getElementById('careers-list').innerHTML = careers
+        .map(
+          (cr) => `
+            <article class="border border-subtle-border rounded-lg p-5 bg-daylight-canvas flex flex-col gap-3">
+              <span class="self-start px-2.5 py-0.5 rounded-full bg-cobalt-tint text-on-cobalt-tint font-label text-xs font-semibold">${escapeHtml(cr.tag)}</span>
+              <input type="text" value="${escapeHtml(cr.title)}" onchange="updateCareer('${escapeHtml(cr.id)}', 'title', this.value)" class="w-full rounded-DEFAULT border border-subtle-border bg-elevated-card px-3 py-1.5 font-title font-semibold text-sm">
+              <input type="text" value="${escapeHtml(cr.courses)}" onchange="updateCareer('${escapeHtml(cr.id)}', 'courses', this.value)" class="w-full rounded-DEFAULT border border-subtle-border bg-elevated-card px-3 py-1.5 font-mono text-xs font-semibold text-royal-cobalt">
+              <textarea rows="2" onchange="updateCareer('${escapeHtml(cr.id)}', 'desc', this.value)" class="w-full rounded-DEFAULT border border-subtle-border bg-elevated-card px-3 py-1.5 text-xs text-muted-text">${escapeHtml(cr.desc)}</textarea>
+            </article>
+          `
+        )
+        .join('');
+    }
+
+    function updateCareer(id, field, val) {
+      careers = careers.map((cr) => (cr.id === id ? { ...cr, [field]: val } : cr));
+      safeSave('nctc_careers_v1', careers);
+    }
+
+    // 5. REVIEWS
+    function renderReviews() {
+      document.getElementById('reviews-list').innerHTML = reviews
+        .map(
+          (r) => `
+            <article class="border border-subtle-border rounded-lg p-4 bg-daylight-canvas flex flex-col justify-between gap-3">
+              <div class="flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-title font-bold text-sm text-on-elevated-card">${escapeHtml(r.name)}</span>
+                  <span class="text-xs font-semibold text-royal-cobalt">${escapeHtml(r.course)}</span>
+                </div>
+                <p class="text-xs text-muted-text leading-relaxed">"${escapeHtml(r.quote)}"</p>
+              </div>
+              <div class="flex items-center justify-between pt-2 border-t border-subtle-border">
+                <button type="button" onclick="toggleReview('${escapeHtml(r.id)}')" class="px-3 py-1 rounded-full text-xs font-semibold ${r.visible !== false ? 'bg-success-tint text-on-success-tint' : 'bg-surface-subtle text-muted-text'}">
+                  ${r.visible !== false ? 'Published' : 'Hidden'}
+                </button>
+                <button type="button" onclick="deleteReview('${escapeHtml(r.id)}')" class="px-3 py-1 rounded-DEFAULT bg-error-tint text-on-error-tint text-xs font-semibold">Remove</button>
+              </div>
+            </article>
+          `
+        )
+        .join('');
+      updateKPIs();
+    }
+
+    document.getElementById('review-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      reviews.unshift({
+        id: 'r' + Date.now(),
+        name: document.getElementById('r-name').value.trim(),
+        course: document.getElementById('r-course').value.trim(),
+        quote: document.getElementById('r-quote').value.trim(),
+        visible: true,
+      });
+      safeSave('nctc_reviews_v1', reviews);
+      this.reset();
+      renderReviews();
+    });
+
+    function toggleReview(id) {
+      reviews = reviews.map((r) => (r.id === id ? { ...r, visible: r.visible === false } : r));
+      safeSave('nctc_reviews_v1', reviews);
+      renderReviews();
+    }
+
+    function deleteReview(id) {
+      reviews = reviews.filter((r) => r.id !== id);
+      safeSave('nctc_reviews_v1', reviews);
+      renderReviews();
+    }
+
+    // 6. ENQUIRIES
+    function setFilter(f) {
+      currentFilter = f;
+      document.querySelectorAll('.filter-pill').forEach((btn) => {
+        const active = btn.getAttribute('data-filter') === f;
+        btn.className = `filter-pill px-4 py-1.5 rounded-full font-label text-sm font-semibold ${active ? 'bg-royal-cobalt text-on-royal-cobalt' : 'bg-surface-subtle text-on-surface-subtle'}`;
+      });
+      renderEnquiries();
+    }
+
+    function updateStatus(id, status) {
+      enquiries = enquiries.map((e) => (e.id === id ? { ...e, status } : e));
+      safeSave('nctc_enquiries_v1', enquiries);
+      updateKPIs();
+      renderEnquiries();
+    }
+
+    function updateNotes(id, notes) {
+      enquiries = enquiries.map((e) => (e.id === id ? { ...e, notes } : e));
+      safeSave('nctc_enquiries_v1', enquiries);
+    }
+
+    function renderEnquiries() {
+      const q = (document.getElementById('search-input').value || '').toLowerCase();
+      const filtered = enquiries.filter((e) => {
+        const mStatus = currentFilter === 'All' || e.status === currentFilter;
+        const mQuery =
+          !q ||
+          e.name.toLowerCase().includes(q) ||
+          e.phone.toLowerCase().includes(q) ||
+          e.course.toLowerCase().includes(q);
+        return mStatus && mQuery;
+      });
+
+      document.getElementById('enquiries-list').innerHTML = filtered
+        .map(
+          (e) => `
+            <article class="bg-elevated-card border border-subtle-border rounded-xl p-5 shadow-sm flex flex-col gap-3">
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <h3 class="font-title font-bold text-base text-on-elevated-card">${escapeHtml(e.name)}</h3>
+                  <p class="font-mono text-xs text-muted-text tabular-nums">${escapeHtml(e.phone)} · ${escapeHtml(e.email)}</p>
+                </div>
+                <select onchange="updateStatus('${escapeHtml(e.id)}', this.value)" class="rounded-full border border-subtle-border px-3 py-1 text-xs font-semibold ${e.status === 'Enrolled' ? 'bg-success-tint text-on-success-tint' : e.status === 'Contacted' ? 'bg-amber-tint text-on-amber-tint' : 'bg-cobalt-tint text-on-cobalt-tint'}">
+                  <option value="New" ${e.status === 'New' ? 'selected' : ''}>New</option>
+                  <option value="Contacted" ${e.status === 'Contacted' ? 'selected' : ''}>Contacted</option>
+                  <option value="Enrolled" ${e.status === 'Enrolled' ? 'selected' : ''}>Enrolled</option>
+                </select>
+              </div>
+              <div class="flex flex-wrap items-center gap-2 font-mono text-xs text-royal-cobalt tabular-nums">
+                <span>${escapeHtml(e.course)}</span><span>·</span><span>${escapeHtml(e.batch)}</span><span>·</span><span class="text-muted-text">${escapeHtml(e.date)}</span>
+              </div>
+              <p class="text-xs text-muted-text">${escapeHtml(e.message)}</p>
+              <input type="text" value="${escapeHtml(e.notes)}" onchange="updateNotes('${escapeHtml(e.id)}', this.value)" placeholder="Add counselor note..." class="w-full rounded-DEFAULT border border-subtle-border bg-daylight-canvas px-3 py-1.5 text-xs">
+            </article>
+          `
+        )
+        .join('');
+    }
+
+    // 7. SETTINGS
+    function loadSettingsForm() {
+      document.getElementById('s-phone').value = settings.phone;
+      document.getElementById('s-email').value = settings.email;
+      document.getElementById('s-hours').value = settings.hours;
+      document.getElementById('s-alumni').value = settings.alumni;
+      document.getElementById('s-address').value = settings.address;
+    }
+
+    document.getElementById('settings-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      settings = {
+        phone: document.getElementById('s-phone').value.trim(),
+        email: document.getElementById('s-email').value.trim(),
+        hours: document.getElementById('s-hours').value.trim(),
+        alumni: document.getElementById('s-alumni').value.trim(),
+        address: document.getElementById('s-address').value.trim(),
+      };
+      safeSave('nctc_settings_v1', settings);
+      document.getElementById('settings-toast').classList.remove('hidden');
+      setTimeout(() => document.getElementById('settings-toast').classList.add('hidden'), 3000);
+    });
+
+    // Initial Render
+    document.getElementById('st-joined').value = '2026-12-11';
+    applySidebarState();
+    updateCoursePhotoPreview();
+    updateStudentPhotoPreview();
+    renderCourses();
+    renderRecentStudentsTable();
+    renderBatches();
+    renderCareers();
+    renderReviews();
+    renderEnquiries();
+    loadSettingsForm();
+    updateKPIs();
+  </script>
+</body>
+</html>
